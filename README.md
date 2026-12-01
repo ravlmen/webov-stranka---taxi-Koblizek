@@ -12,6 +12,8 @@ být dále (například letiště Praha). Server podle Mapy.com kontroluje hrani
 15 000 metrů včetně při ověření dostupnosti i konečném zápisu. Mimo oblast
 rezervaci odmítne a formulář nabídne klikací telefon 777 182 346 pro osobní
 domluvu. Omezení nemění zákaznickou aplikaci ani ruční telefonické objednávky.
+Časové limity zůstávají interně vynucené; veřejné texty jejich číselné hodnoty
+neuvádějí a při nedostupném termínu odkazují na telefonickou domluvu.
 
 Vyžaduje Node.js 22.12+ nebo 24+.
 

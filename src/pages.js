@@ -85,7 +85,7 @@ const addressField = (name, label) => `<div class="form-field form-field-wide ad
 pages['/rezervace/'] = {
   title: 'Rezervace jízdy',
   category: 'Rezervace',
-  intro: 'Rezervujte si jízdu bez registrace. Telefon ověříme jednorázovým SMS kódem. Rezervovat lze nejdříve 120 minut a nejpozději 90 dní předem. Alespoň nástupní nebo výstupní adresa musí být do 15 km po silnici od jedné z našich základen: Třebechovice pod Orebem nebo Pohoří u Dobrušky. Ostatní trasy domluvte osobně na telefonu 777 182 346.',
+  intro: 'Rezervujte si jízdu bez registrace. Telefon ověříme jednorázovým SMS kódem. Alespoň nástupní nebo výstupní adresa musí být do 15 km po silnici od jedné z našich základen: Třebechovice pod Orebem nebo Pohoří u Dobrušky. Ostatní trasy domluvte osobně na telefonu 777 182 346.',
   content: `<div class="reservation-layout"><form class="reservation-form" id="reservation-form" novalidate aria-labelledby="reservation-form-title"><h2 id="reservation-form-title">Údaje o jízdě</h2><p class="form-note">Všechny údaje jsou povinné.</p><fieldset id="reservation-fields"><legend class="visually-hidden">Údaje o jízdě</legend><div class="form-grid">${[
     field('firstName', 'Jméno', 'type="text" autocomplete="given-name" maxlength="45"'),
     field('lastName', 'Příjmení', 'type="text" autocomplete="family-name" maxlength="45"'),

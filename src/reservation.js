@@ -99,7 +99,7 @@ export function validateReservation(values, coords, bounds = dateBounds()) {
     else if (!validCoords(coords[field])) errors[field] = 'Vyberte adresu z nabídky našeptávače.'
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(values.date ?? '')) errors.date = 'Vyberte datum jízdy.'
-  else if (values.date < bounds.min || values.date > bounds.max) errors.date = `Rezervovat lze nejpozději ${BOOKING_WINDOW_DAYS} dní předem.`
+  else if (values.date < bounds.min || values.date > bounds.max) errors.date = 'Pro tento den není webová rezervace dostupná. Vyberte jiný den nebo volejte 777 182 346.'
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(values.time ?? '')) errors.time = 'Vyberte čas vyzvednutí.'
   if (!values.consent) errors.consent = 'Pro odeslání rezervace je nutný souhlas.'
   return errors
@@ -351,7 +351,7 @@ export function initReservation(form, { api = createReservationApi(), now = () =
   function showAvailability(result) {
     if (!result || result.skipped || result.stale) return
     if (result.tooSoon) {
-      setMessage('', 'Tento termín je příliš brzy. Online rezervujte nejméně 120 minut předem, pro dřívější jízdu volejte 777 182 346.')
+      setMessage('', 'Tento termín nelze rezervovat přes web. Vyberte jiný čas nebo si jízdu domluvte telefonicky na 777 182 346.')
     } else if (!result.slots.length) {
       setMessage('', 'Zadaný termín nelze rezervovat. Zvolte prosím jiné datum nebo čas, případně volejte 777 182 346.')
     } else {

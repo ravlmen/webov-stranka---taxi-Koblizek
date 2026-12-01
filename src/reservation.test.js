@@ -89,6 +89,8 @@ test('form helpers validate required fields, phone, selected addresses and the 9
   const errors = validateReservation({ ...values, firstName: '', email: 'x', date: '2027-03-03', time: '', consent: false }, { pickup: null, destination: coords.destination }, bounds)
   assert.deepEqual(Object.keys(errors).sort(), ['consent', 'date', 'email', 'firstName', 'pickup', 'time'])
   assert.equal(errors.pickup, 'Vyberte adresu z nabídky našeptávače.')
+  assert.ok(!errors.date.includes('90'))
+  assert.match(errors.date, /777 182 346/)
   assert.deepEqual(Object.keys(validateReservation({ ...values, date: '2026-12-02', firstName: 'J'.repeat(46), lastName: 'N'.repeat(45) }, coords, bounds)), ['firstName'])
   assert.deepEqual(request, {
     firstName: 'Jan', lastName: 'Novák', phone: '+420777123456', email: 'jan@example.cz',

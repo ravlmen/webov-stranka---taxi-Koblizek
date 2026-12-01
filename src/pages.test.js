@@ -197,6 +197,8 @@ test('reservation page offers a guest form with SMS verification and no online p
   assert.ok(html.includes('href="https://app.taxikoblizek.cz">Rezervovat v aplikaci s cenou'))
   assert.ok(html.includes('nevytváří zákaznický účet'))
   assert.ok(html.includes('Alespoň nástupní nebo výstupní adresa musí být do 15 km po silnici'))
+  assert.ok(!html.includes('120 minut'))
+  assert.ok(!html.includes('90 dní'))
   assert.ok(!/<input[^>]*type="password"/.test(html))
   assert.ok(!html.includes('Platební bránou'))
 })

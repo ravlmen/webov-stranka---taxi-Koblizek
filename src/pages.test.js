@@ -7,8 +7,8 @@ const template = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
 const base = process.env.GITHUB_PAGES === 'true' ? '/webov-stranka---taxi-Koblizek/' : '/'
 const basePrefix = base === '/' ? '' : base.slice(0, -1)
 
-test('all nine subpages render unique titles, descriptions and main headings', () => {
-  assert.equal(Object.keys(pages).length, 9)
+test('all ten subpages render unique titles, descriptions and main headings', () => {
+  assert.equal(Object.keys(pages).length, 10)
   for (const [path, page] of Object.entries(pages)) {
     const html = renderPage(template, path)
     assert.ok(html.includes(`<title>${page.title} — Taxi Koblížek</title>`), path)
@@ -164,4 +164,39 @@ test('homepage includes the video and a separate photo gallery in both supported
   assert.ok(html.includes('aria-label="Video Taxi Koblížek"'))
   assert.ok(existsSync(new URL('../dist/taxi-koblizek-auta.webp', import.meta.url)))
   assert.ok(existsSync(new URL('../dist/taxi-koblizek-video.mp4', import.meta.url)))
+})
+
+test('reservation page offers a guest form with SMS verification and no online price or payment', () => {
+  const html = readFileSync(new URL('../dist/rezervace/index.html', import.meta.url), 'utf8')
+  const navigation = html.match(/<nav id="navigation"[\s\S]*?<\/nav>/)?.[0]
+  assert.ok(navigation.includes(`href="${basePrefix}/rezervace/" aria-current="page">Rezervace jízdy`))
+  const home = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8')
+  assert.ok(home.match(/<nav id="navigation"[\s\S]*?<\/nav>/)[0].includes(`href="${basePrefix}/rezervace/">Rezervace jízdy`))
+  const form = html.match(/<form class="reservation-form"[\s\S]*?<\/form>/)?.[0]
+  assert.ok(form)
+  for (const [name, type] of [
+    ['firstName', 'text'], ['lastName', 'text'], ['phone', 'tel'], ['email', 'email'],
+    ['pickup', 'text'], ['destination', 'text'], ['date', 'date'], ['time', 'time'], ['consent', 'checkbox'],
+  ]) {
+    const input = form.match(new RegExp(`<input[^>]*name="${name}"[^>]*>`))?.[0]
+    assert.ok(input, name)
+    assert.ok(input.includes(`type="${type}"`), name)
+    assert.ok(input.includes(' required'), name)
+    assert.ok(form.includes(`for="${input.match(/id="([^"]+)"/)[1]}"`), name)
+  }
+  for (const name of ['pickup', 'destination']) {
+    assert.ok(form.includes(`role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${name}-suggestions"`), name)
+    assert.ok(form.includes(`id="${name}-suggestions" role="listbox"`), name)
+  }
+  assert.ok(form.includes('autocomplete="one-time-code" minlength="6" maxlength="6" pattern="[0-9]{6}"'))
+  assert.ok(form.includes('>Poslat ověřovací SMS</button>'))
+  assert.ok(form.includes('>Závazně rezervovat jízdu</button>'))
+  assert.ok(form.includes('role="alert"'))
+  assert.ok(html.includes('podle taxametru'))
+  assert.ok(html.includes('individuálně domluvit na tel. <a class="detail-phone" href="tel:+420777182346">777 182 346'))
+  assert.ok(html.includes('href="https://app.taxikoblizek.cz">Rezervovat v aplikaci s cenou'))
+  assert.ok(html.includes('nevytváří zákaznický účet'))
+  assert.ok(html.includes('Alespoň nástupní nebo výstupní adresa musí být do 15 km po silnici'))
+  assert.ok(!/<input[^>]*type="password"/.test(html))
+  assert.ok(!html.includes('Platební bránou'))
 })

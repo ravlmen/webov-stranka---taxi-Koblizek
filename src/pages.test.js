@@ -7,8 +7,8 @@ const template = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
 const base = process.env.GITHUB_PAGES === 'true' ? '/webov-stranka---taxi-Koblizek/' : '/'
 const basePrefix = base === '/' ? '' : base.slice(0, -1)
 
-test('all ten subpages render unique titles, descriptions and main headings', () => {
-  assert.equal(Object.keys(pages).length, 10)
+test('all nine subpages render unique titles, descriptions and main headings', () => {
+  assert.equal(Object.keys(pages).length, 9)
   for (const [path, page] of Object.entries(pages)) {
     const html = renderPage(template, path)
     assert.ok(html.includes(`<title>${page.title} — Taxi Koblížek</title>`), path)
@@ -101,7 +101,6 @@ test('delivery price list contains the complete sourced assortment and prices', 
 test('all regional price lists show the provided rates and conditions', () => {
   for (const [slug, phone] of [
     ['trebechovice', '777182346'],
-    ['tyniste', '777182346'],
     ['opocno-dobruska', '601182346'],
   ]) {
     const path = `/cenik/${slug}/`
@@ -117,6 +116,31 @@ test('all regional price lists show the provided rates and conditions', () => {
     ]) assert.ok(html.includes(text), `${path}: ${text}`)
     assert.ok(!html.includes('Podrobný ceník připravujeme'), path)
   }
+})
+
+test('verified company details replace placeholders and only two home areas are offered', () => {
+  for (const path of ['/', ...Object.keys(pages)]) {
+    const html = renderPage(template, path)
+    assert.ok(html.includes('Pavel Koblížek · IČO 72793350'), path)
+    assert.ok(html.includes('href="mailto:koblizek@taxikoblizek.cz"'), path)
+    assert.ok(!html.includes('href="/cenik/tyniste/"'), path)
+    assert.ok(!html.includes('Náš příběh doplníme'), path)
+    assert.ok(!html.includes('Vyzkoušet vlastní video'), path)
+  }
+  assert.equal(pages['/cenik/tyniste/'], undefined)
+  const home = renderPage(template, '/')
+  const areas = home.match(/<div class="region-places">([\s\S]*?)<\/section>/)[1]
+  assert.equal((areas.match(/<h3>/g) ?? []).length, 2)
+  assert.ok(areas.includes('Třebechovice pod Orebem'))
+  assert.ok(areas.includes('Pohoří u Dobrušky'))
+  const contact = renderPage(template, '/kontakt/')
+  assert.ok(contact.includes('Masarykovo náměstí 7'))
+  assert.ok(contact.includes('Pohoří 235'))
+  const services = renderPage(template, '/sluzby/jizdy/')
+  assert.ok(services.includes('Na letiště a za hranice'))
+  assert.ok(services.includes('K lékaři a zpátky'))
+  assert.ok(services.includes('Pravidelné cesty'))
+  assert.ok(home.includes('href="/rezervace/">Zahájit rezervaci'))
 })
 
 test('homepage shows all three payment methods with illustrations', () => {

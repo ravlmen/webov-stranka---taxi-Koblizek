@@ -41,7 +41,7 @@ sestaví a nasadí na GitHub Pages. Pro tento repozitář bude adresa
   Global Payments a hotově. Loga karet pocházejí ze sady
   [Payrexx payment-logos](https://github.com/payrexx/payment-logos) (CC0);
   logo brány je z [oficiální sady Global Payments](https://developer.globalpayments.com/ecommerce/resources/logos).
-- Web obsahuje deset samostatných podstránek.
+- Web obsahuje devět samostatných podstránek.
   Vite při sestavení vytváří každou jako vlastní HTML soubor v adresáři s
   `index.html`; přímé otevření i obnovení podstránky funguje na statickém hostingu.
   Obsah stránek je v `src/pages.js`, společná hlavička a úvod v `index.html`.
@@ -54,9 +54,8 @@ sestaví a nasadí na GitHub Pages. Pro tento repozitář bude adresa
   Další fotografie se přidávají jako prvky `.gallery-slide` v `index.html`;
   při více fotografiích se zapne přepínání s možností pozastavení. Nastavení
   omezeného pohybu vypne automatické přepínání.
-- Samostatný náhled vlastního videa v sekci Příběh přes místní soubor MP4, WebM nebo MOV. Soubor se nikam
-  neodesílá, není trvale uložen a po obnovení stránky zmizí. Podpora kodeků závisí
-  na prohlížeči; doporučený formát je MP4/H.264.
+- Sekce Příběh představuje Pavla Koblížka a jeho tým se skutečnou fotografií
+  vozidel. Původní zkušební nahrávání místního videa bylo odstraněno; video v úvodu zůstává.
 - Stránka `/rezervace/` (v hlavní navigaci „Rezervace jízdy“) umožňuje rezervaci bez účtu
   a hesla. Logika je v `src/reservation.js`, testy v `src/reservation.test.js`. Formulář volá
   API `https://app.taxikoblizek.cz/api/web-reservations/:action` (`request-code`, `verify-code`,
@@ -71,6 +70,8 @@ sestaví a nasadí na GitHub Pages. Pro tento repozitář bude adresa
 - Žádná skutečná administrace, přihlášení ani serverové nahrávání zatím neexistují.
 - Texty jsou návrhové a před zveřejněním je musí provozovatel schválit.
 - Telefonní čísla a oblasti vycházejí ze současného veřejného webu.
+- Domovské oblasti jsou pouze Třebechovice pod Orebem a Pohoří u Dobrušky.
+  Týniště a další města jsou obsluhované lokality, nikoli samostatné oblasti či ceníky.
 - Ceníky obsahují sazby a podmínky dodané provozovatelem, včetně přistavení
   vozidla v Týništi nad Orlicí za 150 Kč. Recenze a provozní
   doba se bez potvrzení provozovatelem nedoplňují.
@@ -82,3 +83,23 @@ sestaví a nasadí na GitHub Pages. Pro tento repozitář bude adresa
 Schválit vizuální směr a případně dodat další fotografie,
 ověřit texty a ceníky a navrhnout zabezpečenou správu obsahu s trvalým
 úložištěm médií. Přepnutí domény a nasazení proběhne až po schválení.
+
+## Podklady pro obsah (ověřeno 2. 12. 2026)
+
+Texty o službách a provozovateli jsou nově formulované podle veřejných údajů:
+- [Oficiální představení](https://www.taxikoblizek.cz/neco-o-mne/):
+  přeprava po ČR i do zahraničí, region, Wi-Fi během jízdy.
+- [Oficiální kontakt](https://www.taxikoblizek.cz/kontaktujte-me/) a
+  [identifikace provozovatele ve VOP](https://www.taxikoblizek.cz/vseobecne-obchodni-podminky-vop-pro-uzivani-mobilni-aplikace-a-prepravnich-sluzeb/):
+  Pavel Koblížek, IČO 72793350, dvě telefonní čísla, e-mail koblizek@taxikoblizek.cz.
+  Adresa na kontaktní stránce obsahuje rozporné PSČ; na novém webu se proto PSČ neuvádí.
+- [Profil Třebechovic na Firmy.cz](https://www.firmy.cz/detail/2453465-taxi-koblizek-trebechovice-pod-orebem.html):
+  základna, letiště, cesty k lékaři a možnost individuálních cen pravidelných cest.
+- [Profil Pohoří na Firmy.cz](https://www.firmy.cz/detail/14107810-taxi-koblizek-pohori.html):
+  druhá základna a regionální kontakt.
+
+Na výslovný pokyn provozovatele zůstávají nové sazby 32 Kč/km, nástup 80 Kč
+a čekání 480 Kč/h; starší veřejné ceníky se nepřebírají. Přistavení se nemění.
+Recenze, rok založení, garantovaná dostupnost 24/7 ani nové právní podmínky
+se bez potvrzení nedoplňují. Původní VOP jsou pro aplikaci s registrací,
+proto se automaticky nepřebírají jako podmínky webové rezervace bez účtu.

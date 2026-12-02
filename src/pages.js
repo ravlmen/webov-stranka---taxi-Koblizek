@@ -5,11 +5,14 @@ export const pages = {
   '/sluzby/jizdy/': {
     title: 'Jízdy po městě a okolí',
     category: 'Služby',
-    intro: 'Do práce, na nákup i za rodinou. Vaše každodenní cesty s místním Taxi Koblížek.',
+    intro: 'Do práce, k lékaři, na letiště i za rodinou. Taxi Koblížek a jeho tým zajišťují osobní přepravu v našem regionu, po České republice i do zahraničí.',
     cards: [
       ['Po městě', 'Potřebujete se přesunout v rámci města? Zavolejte a domluvte si místo vyzvednutí i cíl.'],
-      ['Po našem regionu', 'Jezdíme v okolí Třebechovic pod Orebem, Týniště nad Orlicí, Pohoří, Opočna a Dobrušky.'],
-      ['Někam dál?', 'Pro delší trasu nás kontaktujte. Možnosti přepravy a cenu s vámi probereme předem.'],
+      ['Dvě domovské oblasti', 'Vyjíždíme z Třebechovic pod Orebem a Pohoří u Dobrušky. Obsluhujeme také Týniště nad Orlicí, Hradec Králové, Opočno, Dobrušku, České Meziříčí, Bohuslavice a Rychnov nad Kněžnou.'],
+      ['Na letiště a za hranice', 'Odvoz na letiště, služební cestu nebo cestu do zahraničí domluvte telefonicky. Upřesníme čas, trasu i případnou individuální cenu.'],
+      ['K lékaři a zpátky', 'Domluvte si odvoz na vyšetření i cestu domů. Potřebujete pomoci s nástupem nebo více času? Řekněte nám to při objednávce. Jde o taxislužbu, nikoli zdravotnickou přepravu.'],
+      ['Pravidelné cesty', 'Jezdíte pravidelně do zaměstnání? O možnostech individuální ceny se s námi domluvte osobně.'],
+      ['Pohodlí na cestě', 'Chcete během jízdy využít Wi-Fi? Dostupnost v konkrétním vozidle si ověřte při objednávce. Podsedák půjčujeme zdarma; požadavek uveďte předem.'],
     ],
     action: contactAction,
   },
@@ -27,13 +30,14 @@ export const pages = {
   '/sluzby/objednavka-online/': {
     title: 'Vaše taxi. Na pár kliknutí.',
     category: 'Služby',
-    intro: 'Objednávkovou aplikaci otevřete přímo v prohlížeči svého telefonu. Prezentační web a aplikace jsou oddělené.',
+    intro: 'Objednejte si taxi v prohlížeči bez instalace. Vyberte si rezervaci na webu bez účtu, nebo aplikaci se zákaznickým účtem a vypočtenou cenou.',
     cards: [
       ['Otevřete aplikaci', 'Přejděte do aplikace Taxi Koblížek a přihlaste se nebo si vytvořte zákaznický účet.'],
       ['Vyberte trasu', 'Zadejte místo vyzvednutí a cíl. Cenu a dostupné možnosti zkontrolujte přímo v aplikaci.'],
       ['Sledujte potvrzení', 'Postupujte podle pokynů aplikace. Stav své objednávky uvidíte tamtéž.'],
+      ['Bez zákaznického účtu', 'Pro rezervaci na tomto webu stačí vyplnit údaje o jízdě a ověřit telefon SMS kódem. Cena se určí podle taxametru nebo telefonické dohody, nikoli výpočtem na webu.'],
     ],
-    action: `<a class="button button-dark" href="${appUrl}">Otevřít objednávkovou aplikaci ↗</a>`,
+    action: `<a class="button button-dark" href="${appUrl}">Otevřít objednávkovou aplikaci ↗</a><a class="button button-outline-dark" href="/rezervace/">Rezervovat bez registrace ↗</a>`,
   },
   '/cenik/napoje-a-cigarety/': {
     title: 'Ceník nápojů a cigaret',
@@ -58,24 +62,28 @@ export const pages = {
   '/o-nas/': {
     title: 'Místní taxi. Osobní přístup.',
     category: 'O nás',
-    intro: 'Taxi Koblížek má k našemu kraji i lidem v něm blízko. Chceme, aby vaše cesta začala i skončila s úsměvem.',
+    intro: 'Za Taxi Koblížek stojí Pavel Koblížek a jeho tým. Naše domovské oblasti jsou Třebechovice pod Orebem a Pohoří u Dobrušky, ale vaše cesta s námi nemusí končit v regionu.',
     cards: [
-      ['Doma v regionu', 'Třebechovice, Týniště, Pohoří, Opočno a Dobruška. Tady jsou naše domovské cesty.'],
-      ['Jednoduchá domluva', 'Zavolejte nám, nebo využijte naši objednávkovou aplikaci. Zvolte si, co vám vyhovuje.'],
-      ['Náš příběh doplníme', 'Na této stránce připravujeme osobní představení a skutečné fotografie. Video si zatím můžete vyzkoušet na úvodní stránce.'],
+      ['Pavel Koblížek a jeho tým', 'Osobní přeprava na každodenní cesty i delší výjezdy. Do práce, na schůzku, k lékaři, na letiště nebo na výlet.'],
+      ['Doma ve východních Čechách', 'Třebechovice pod Orebem a Pohoří u Dobrušky jsou naše dvě výchozí oblasti. Jezdíme také do okolních obcí a měst včetně Týniště, Hradce Králové, Opočna, Dobrušky a Českého Meziříčí.'],
+      ['Po Česku i do zahraničí', 'Delší trasy a individuální požadavky domluvte osobně. Pravidelným zákazníkům nabízíme možnost dohody o ceně.'],
+      ['Objednávka podle vás', 'Zavolejte, rezervujte na webu bez účtu s SMS ověřením, nebo využijte zákaznickou aplikaci s vypočtenou cenou.'],
     ],
-    action: '<a class="button button-dark" href="/#pribeh">Přejít k náhledu videa ↗</a>',
+    action: '<a class="button button-dark" href="/#pribeh">Poznat Taxi Koblížek ↗</a><a class="button button-outline-dark" href="/kontakt/">Kontakty ↗</a>',
   },
   '/kontakt/': {
     title: 'Tak kam to bude?',
     category: 'Kontakt',
-    intro: 'Vyberte si telefon podle své oblasti. Nebo přejděte do aplikace a objednejte jízdu online.',
+    intro: 'Dvě domovské oblasti, jeden tým Taxi Koblížek. Vyberte si telefon podle oblasti nebo rezervujte jízdu na webu.',
     cards: [
       ['Třebechovice pod Orebem', '<a class="detail-phone" href="tel:+420777182346">777 182 346 ↗</a>'],
-      ['Týniště nad Orlicí', '<a class="detail-phone" href="tel:+420777182346">777 182 346 ↗</a>'],
-      ['Pohoří · Opočno · Dobruška', '<a class="detail-phone" href="tel:+420601182346">601 182 346 ↗</a>'],
+      ['Pohoří u Dobrušky', '<a class="detail-phone" href="tel:+420601182346">601 182 346 ↗</a>'],
+      ['Napište nám', '<a class="detail-phone" href="mailto:koblizek@taxikoblizek.cz">koblizek@taxikoblizek.cz</a>'],
+      ['Základna Třebechovice', 'Masarykovo náměstí 7, Třebechovice pod Orebem. Místo vyzvednutí si vždy domluvte při objednávce.'],
+      ['Základna Pohoří', 'Pohoří 235 u Dobrušky. Místo vyzvednutí si vždy domluvte při objednávce.'],
+      ['Provozovatel', 'Pavel Koblížek · IČO 72793350. Místo podnikání: Pražská třída 6/62, Hradec Králové.'],
     ],
-    action: `<a class="button button-dark" href="${appUrl}">Objednat online ↗</a>`,
+    action: `<a class="button button-dark" href="/rezervace/">Rezervovat jízdu ↗</a><a class="button button-outline-dark" href="${appUrl}">Otevřít aplikaci ↗</a>`,
   },
 }
 
@@ -108,8 +116,7 @@ const pricingCards = [
 
 for (const [slug, area, phone] of [
   ['trebechovice', 'Třebechovice pod Orebem', '777182346'],
-  ['tyniste', 'Týniště nad Orlicí', '777182346'],
-  ['opocno-dobruska', 'Pohoří · Opočno · Dobruška', '601182346'],
+  ['opocno-dobruska', 'Pohoří u Dobrušky', '601182346'],
 ]) {
   pages[`/cenik/${slug}/`] = {
     title: area,

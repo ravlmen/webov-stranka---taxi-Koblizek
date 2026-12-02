@@ -66,39 +66,3 @@ if (reservationForm) initReservation(reservationForm)
 for (const gallery of document.querySelectorAll('.photo-gallery')) {
   initGallery(gallery)
 }
-
-const fileInput = document.querySelector('#video-file')
-const video = document.querySelector('#intro-video')
-const placeholder = document.querySelector('#video-placeholder')
-const changeButton = document.querySelector('#change-video')
-const status = document.querySelector('#video-status')
-let videoUrl
-
-fileInput?.addEventListener('change', () => {
-  const file = fileInput.files?.[0]
-  if (!file) return
-  if (!['video/mp4', 'video/webm', 'video/quicktime'].includes(file.type)) {
-    status.textContent = 'Tento formát videa není podporovaný. Vyberte prosím MP4, WebM nebo MOV.'
-    fileInput.value = ''
-    return
-  }
-  video.pause()
-  if (videoUrl) URL.revokeObjectURL(videoUrl)
-  videoUrl = URL.createObjectURL(file)
-  video.src = videoUrl
-  video.hidden = false
-  placeholder.hidden = true
-  changeButton.hidden = false
-  status.textContent = `Místní náhled: ${file.name}. Video není zveřejněné ani uložené na serveru. Po obnovení stránky se odstraní.`
-})
-
-video?.addEventListener('error', () => {
-  status.textContent = 'Prohlížeč toto video nedokáže přehrát. Zkuste soubor MP4 s kódováním H.264 nebo WebM.'
-  video.hidden = true
-  placeholder.hidden = false
-})
-
-changeButton?.addEventListener('click', () => fileInput.click())
-window.addEventListener('pagehide', () => {
-  if (videoUrl) URL.revokeObjectURL(videoUrl)
-})

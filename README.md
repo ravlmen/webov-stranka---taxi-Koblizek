@@ -51,11 +51,17 @@ sestaví a nasadí na GitHub Pages. Pro tento repozitář bude adresa
 - Logo Taxi Koblížek je součástí hlavičky; jeho výřez má průhledné pozadí a je uložen v `public/logo-taxi-koblizek.png`.
 - V úvodní části je video `public/taxi-koblizek-video.mp4`. Fotogalerie níže na
   stránce zatím obsahuje jednu fotografii `public/taxi-koblizek-auta.webp`.
-  Další fotografie se přidávají jako prvky `.gallery-slide` v `index.html`;
-  při více fotografiích se zapne přepínání s možností pozastavení. Nastavení
-  omezeného pohybu vypne automatické přepínání.
+  Další fotografie flotily se přidávají jako prvky `.gallery-slide` v `index.html`;
+  po přidání druhého snímku se sama zapne galerie se střídáním, šipkami a možností
+  pozastavení. Změnu pohybu zastaví také nastavení omezeného pohybu v zařízení.
+- Číslované štítky z nabídkových karet jsou odstraněné; dlaždice mají popisné názvy.
+  Ceník nápojů a cigaret používá samostatné produktové karty s kategorií, názvem,
+  cenou a upozorněním na dopravu a prodej od 18 let.
 - Sekce Příběh představuje Pavla Koblížka a jeho tým se skutečnou fotografií
   vozidel. Původní zkušební nahrávání místního videa bylo odstraněno; video v úvodu zůstává.
+- Stránka `/o-nas/` představuje tým, domovské oblasti, tři vozy a možnosti objednání.
+  Na delší cesty zmiňuje novější vozy Opel Insignia; Ford Focus 2004 je představený
+  jako „Fofr taxi“. Údaje o flotile a zaměření vozů vycházejí ze zadání provozovatele.
 - Stránka `/rezervace/` (v hlavní navigaci „Rezervace jízdy“) umožňuje rezervaci bez účtu
   a hesla. Logika je v `src/reservation.js`, testy v `src/reservation.test.js`. Formulář volá
   API `https://app.taxikoblizek.cz/api/web-reservations/:action` (`request-code`, `verify-code`,

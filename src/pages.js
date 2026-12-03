@@ -43,33 +43,78 @@ export const pages = {
     title: 'Ceník nápojů a cigaret',
     category: 'Dovoz',
     intro: 'Ceník platný od 1. 4. 2025. K ceně nápojů nebo cigaret se připočítává cena za dopravu dle aktuálního ceníku taxi služby. Alkohol a tabákové výrobky jsou určeny pouze osobám starším 18 let.',
-    priceList: true,
     cards: [
-      ['0,5 l Pivo 10 plech dle nabídky', '24 Kč'],
-      ['0,5 l Pivo 12 plech dle nabídky', '29 Kč'],
-      ['0,33 l Frisko dle nabídky', '28 Kč'],
-      ['1 l Sklepmistr dle nabídky', '83 Kč'],
-      ['0,75 l Rulandské modré Rosé Habánské sklepy', '129 Kč'],
-      ['0,75 l Zweireltrebe rosé Habánské sklepy', '129 Kč'],
-      ['0,75 l Veltlínské zelené Habánské sklepy', '129 Kč'],
-      ['0,5 l Rum Božkov', '188 Kč'],
-      ['0,5 l Vodka Božkov', '188 Kč'],
-      ['1,5 l Coca cola', '42 Kč'],
-      ['150 g Brambůrky dle nabídky', '28 Kč'],
+      ['Pivo', '0,5 l Pivo 10 plech dle nabídky', '24 Kč'],
+      ['Pivo', '0,5 l Pivo 12 plech dle nabídky', '29 Kč'],
+      ['Ostatní nápoje', '0,33 l Frisko dle nabídky', '28 Kč'],
+      ['Ostatní nápoje', '1 l Sklepmistr dle nabídky', '83 Kč'],
+      ['Víno', '0,75 l Rulandské modré Rosé Habánské sklepy', '129 Kč'],
+      ['Víno', '0,75 l Zweireltrebe rosé Habánské sklepy', '129 Kč'],
+      ['Víno', '0,75 l Veltlínské zelené Habánské sklepy', '129 Kč'],
+      ['Destiláty', '0,5 l Rum Božkov', '188 Kč'],
+      ['Destiláty', '0,5 l Vodka Božkov', '188 Kč'],
+      ['Nealko', '1,5 l Coca cola', '42 Kč'],
+      ['Občerstvení', '150 g Brambůrky dle nabídky', '28 Kč'],
     ],
+    productList: true,
     action: '<a class="button button-dark" href="/kontakt/">Kontaktovat nás ↗</a>',
   },
   '/o-nas/': {
-    title: 'Místní taxi. Osobní přístup.',
+    title: 'Doma v kraji. Připraveni vyrazit.',
     category: 'O nás',
-    intro: 'Za Taxi Koblížek stojí Pavel Koblížek a jeho tým. Naše domovské oblasti jsou Třebechovice pod Orebem a Pohoří u Dobrušky, ale vaše cesta s námi nemusí končit v regionu.',
-    cards: [
-      ['Pavel Koblížek a jeho tým', 'Osobní přeprava na každodenní cesty i delší výjezdy. Do práce, na schůzku, k lékaři, na letiště nebo na výlet.'],
-      ['Doma ve východních Čechách', 'Třebechovice pod Orebem a Pohoří u Dobrušky jsou naše dvě výchozí oblasti. Jezdíme také do okolních obcí a měst včetně Týniště, Hradce Králové, Opočna, Dobrušky a Českého Meziříčí.'],
-      ['Po Česku i do zahraničí', 'Delší trasy a individuální požadavky domluvte osobně. Pravidelným zákazníkům nabízíme možnost dohody o ceně.'],
-      ['Objednávka podle vás', 'Zavolejte, rezervujte na webu bez účtu s SMS ověřením, nebo využijte zákaznickou aplikaci s vypočtenou cenou.'],
-    ],
-    action: '<a class="button button-dark" href="/#pribeh">Poznat Taxi Koblížek ↗</a><a class="button button-outline-dark" href="/kontakt/">Kontakty ↗</a>',
+    intro: 'Jsme Taxi Koblížek — Pavel Koblížek a jeho tým. Z Třebechovic pod Orebem a Pohoří u Dobrušky vás odvezeme po okolí, napříč Českem i za hranice.',
+    content: `<div class="about-page">
+      <section class="about-lead" aria-labelledby="about-lead-title">
+        <div class="about-lead-copy">
+          <p class="eyebrow">PAVEL KOBLÍŽEK A JEHO TÝM</p>
+          <h2 id="about-lead-title">Místní taxi.<br /><em>Osobní přístup.</em></h2>
+          <p>Každá cesta má svůj důvod. Práce, lékař, návštěva rodiny, letiště nebo výlet — domluvíme se s vámi na cestě, která vám dává smysl.</p>
+          <p>Naše domovské oblasti jsou Třebechovice pod Orebem a Pohoří u Dobrušky. Známe zdejší kraj, ale rádi vás doprovodíme i mnohem dál.</p>
+          <div class="about-highlights" aria-label="Co můžete očekávat">
+            <div><span aria-hidden="true">✓</span><strong>Domluva s lidmi, ne s automatem</strong></div>
+            <div><span aria-hidden="true">✓</span><strong>Dvě domovské oblasti v kraji</strong></div>
+            <div><span aria-hidden="true">✓</span><strong>Cesty po Česku i do zahraničí</strong></div>
+          </div>
+        </div>
+        <figure class="about-photo">
+          <img src="/taxi-koblizek-auta.webp" alt="Dva vozy Opel Insignia Taxi Koblížek na náměstí" width="1364" height="768" loading="lazy" />
+          <figcaption><span>NAŠE VOZY</span> Připraveni vyrazit — blízko i daleko.</figcaption>
+        </figure>
+      </section>
+
+      <section class="about-fleet" id="vozovy-park" aria-labelledby="about-fleet-title">
+        <div class="about-section-heading">
+          <div><p class="eyebrow">TŘI VOZY. JEDEN TÝM.</p><h2 id="about-fleet-title">Každý má<br /><em>svůj příběh.</em></h2></div>
+          <p>Na delší cesty nasazujeme novější vozy Opel Insignia, abyste si pohodlně užili i delší trasu. Konkrétní vůz potvrdíme podle termínu a dostupnosti — své přání nám řekněte při objednávce.</p>
+        </div>
+        <div class="about-fleet-grid">
+          <article class="about-vehicle about-vehicle-featured">
+            <span class="about-vehicle-label">DELŠÍ CESTY</span>
+            <h3>Opel Insignia B</h3>
+            <p>Novější vůz z naší flotily, který vyráží také na delší cesty po Česku i za hranice.</p>
+          </article>
+          <article class="about-vehicle">
+            <span class="about-vehicle-label">NA CESTÁCH</span>
+            <h3>Opel Insignia</h3>
+            <p>Další vůz našeho týmu připravený na jízdy po regionu i mimo něj.</p>
+          </article>
+          <article class="about-vehicle about-vehicle-fofr">
+            <span class="about-vehicle-label">MÍSTNÍ LEGENDA</span>
+            <h3>Ford Focus · 2004</h3>
+            <p>U nás známý jako <strong>Fofr taxi</strong> — svébytná součást týmu, kterou místní dobře znají.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="about-cta" aria-labelledby="about-cta-title">
+        <div><p class="eyebrow">TAK KAM TO BUDE?</p><h2 id="about-cta-title">Řekněte nám,<br /><em>kam potřebujete.</em></h2><p>Zavolejte nám nebo si rezervujte jízdu online. Delší trasu a podrobnosti rádi domluvíme osobně.</p></div>
+        <div class="about-cta-actions">
+          <a class="button button-dark" href="/rezervace/">Rezervovat jízdu ↗</a>
+          <a class="about-phone-link" href="tel:+420777182346"><span>TŘEBECHOVICE POD OREBEM</span><strong>777 182 346 ↗</strong></a>
+          <a class="about-phone-link" href="tel:+420601182346"><span>POHOŘÍ U DOBRUŠKY</span><strong>601 182 346 ↗</strong></a>
+        </div>
+      </section>
+    </div>`,
   },
   '/kontakt/': {
     title: 'Tak kam to bude?',
@@ -133,7 +178,10 @@ export function renderPage(html, pathname, base = '/') {
   const page = pages[path]
   let result = html.replaceAll(' aria-current="page"', '')
   if (page) {
-    const content = `<main id="main-content"><section class="page-hero"><div class="section-shell"><div class="breadcrumbs"><a href="/">Úvod</a><span>/</span><span>${page.category}</span></div><p class="eyebrow">${page.category}</p><h1>${page.title}</h1><p class="page-intro">${page.intro}</p></div></section><section class="section-shell page-body">${page.content ?? `<div class="service-grid${page.priceList ? ' product-grid' : ''}">${page.cards.map(([title, text], index) => `<article class="service-card"><span class="service-number">${String(index + 1).padStart(2, '0')} / TAXI KOBLÍŽEK</span><h2>${title}</h2><p>${text}</p></article>`).join('')}</div><div class="page-actions">${page.action}<a class="text-link" href="/">Zpět na úvod ↗</a></div>`}</section></main>`
+    const cards = page.content ? '' : page.productList
+      ? `<div class="product-page"><aside class="product-notice"><span class="product-notice-mark" aria-hidden="true">↗</span><div><h2>Dovezeme až k vám</h2><p>K ceně zboží se připočítává doprava podle aktuálního ceníku taxi služby.</p></div><p class="product-age">Alkohol a tabákové výrobky prodáváme pouze osobám starším 18 let.</p></aside><div class="product-grid">${page.cards.map(([category, title, price]) => `<article class="product-card"><span class="product-category">${category}</span><h2>${title}</h2><p class="product-price">${price}</p></article>`).join('')}</div></div>`
+      : `<div class="service-grid">${page.cards.map(([title, text]) => `<article class="service-card"><h2>${title}</h2><p>${text}</p></article>`).join('')}</div>`
+    const content = `<main id="main-content"><section class="page-hero"><div class="section-shell"><div class="breadcrumbs"><a href="/">Úvod</a><span>/</span><span>${page.category}</span></div><p class="eyebrow">${page.category}</p><h1>${page.title}</h1><p class="page-intro">${page.intro}</p></div></section><section class="section-shell page-body">${page.content ?? `${cards}<div class="page-actions">${page.action}<a class="text-link" href="/">Zpět na úvod ↗</a></div>`}</section></main>`
     result = result.replace(/<main>[\s\S]*?<\/main>/, content)
       .replace(/<title>.*?<\/title>/, `<title>${page.title} — Taxi Koblížek</title>`)
       .replace(/(<meta name="description" content=")[^"]*"/, `$1${page.intro}"`)

@@ -23,13 +23,45 @@ test('all nine subpages render unique titles, descriptions and main headings', (
 test('GitHub Pages base prefixes local links without changing external links', () => {
   const html = renderPage(template, '/o-nas/', '/webov-stranka---taxi-Koblizek/')
   assert.ok(html.includes('href="/webov-stranka---taxi-Koblizek/o-nas/" aria-current="page"'))
-  assert.ok(html.includes('href="/webov-stranka---taxi-Koblizek/#pribeh"'))
+  assert.ok(html.includes('href="/webov-stranka---taxi-Koblizek/rezervace/">Rezervovat jízdu'))
   assert.ok(html.includes('href="https://app.taxikoblizek.cz"'))
   assert.ok(!html.includes('/webov-stranka---taxi-Koblizek/webov-stranka---taxi-Koblizek/'))
   for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="(\/[^"]*)"/g)) {
     assert.ok(href === '/webov-stranka---taxi-Koblizek'
       || href.startsWith('/webov-stranka---taxi-Koblizek/'), href)
   }
+})
+
+test('public pages use descriptive card labels without draft notices or serial numbers', () => {
+  for (const path of ['/', ...Object.keys(pages)]) {
+    const html = renderPage(template, path)
+    assert.ok(!html.includes('NÁVRH NOVÉHO WEBU'), path)
+    assert.ok(!html.includes('class="service-number"'), path)
+    assert.ok(!html.includes('class="about-vehicle-number"'), path)
+    assert.doesNotMatch(html, />0[1-9]\s*\//)
+  }
+})
+
+test('about page promotes the team, all three vehicles, longer rides and booking contacts', () => {
+  const html = renderPage(template, '/o-nas/')
+  assert.ok(html.includes('<h1>Doma v kraji. Připraveni vyrazit.</h1>'))
+  assert.ok(html.includes('Pavel Koblížek a jeho tým'))
+  assert.ok(html.includes('Opel Insignia B'))
+  assert.ok(html.includes('Opel Insignia</h3>'))
+  assert.ok(html.includes('Ford Focus · 2004'))
+  assert.ok(html.includes('Fofr taxi'))
+  assert.ok(html.includes('Na delší cesty nasazujeme novější vozy Opel Insignia'))
+  assert.ok(html.includes('href="tel:+420777182346"'))
+  assert.ok(html.includes('href="tel:+420601182346"'))
+  assert.ok(html.includes('href="/rezervace/">Rezervovat jízdu'))
+  assert.equal((html.match(/<article class="about-vehicle\b/g) ?? []).length, 3)
+  assert.doesNotMatch(html, /\b0[1-9]\s*\//)
+
+  const home = renderPage(template, '/')
+  assert.ok(home.includes('Na delší cesty vyrážíme novějšími vozy Opel Insignia.'))
+  assert.ok(home.includes('href="/o-nas/#vozovy-park">Poznat naši flotilu'))
+  assert.equal((home.match(/class="service-kicker"/g) ?? []).length, 6)
+  assert.doesNotMatch(home, /\b0[1-9]\s*\/\s/)
 })
 
 test('all page links resolve and each document has an active navigation link', () => {
@@ -39,8 +71,9 @@ test('all page links resolve and each document has an active navigation link', (
     assert.ok(!html.includes('href="#"'), path)
     for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
       const localHref = href.startsWith(basePrefix + '/') ? href.slice(basePrefix.length) : href
-      if (!localHref.startsWith('/') || localHref.startsWith('/#') || localHref.includes('.')) continue
-      assert.ok(localHref === '/' || pages[localHref], `${path}: ${href}`)
+      const localPath = localHref.split('#')[0]
+      if (!localPath.startsWith('/') || localPath.includes('.')) continue
+      assert.ok(localPath === '/' || pages[localPath], `${path}: ${href}`)
     }
   }
 })
@@ -77,22 +110,24 @@ test('delivery service links to the local price list from the homepage and main 
 test('delivery price list contains the complete sourced assortment and prices', () => {
   const html = readFileSync(new URL('../dist/cenik/napoje-a-cigarety/index.html', import.meta.url), 'utf8')
   const products = [
-    ['0,5 l Pivo 10 plech dle nabídky', '24 Kč'],
-    ['0,5 l Pivo 12 plech dle nabídky', '29 Kč'],
-    ['0,33 l Frisko dle nabídky', '28 Kč'],
-    ['1 l Sklepmistr dle nabídky', '83 Kč'],
-    ['0,75 l Rulandské modré Rosé Habánské sklepy', '129 Kč'],
-    ['0,75 l Zweireltrebe rosé Habánské sklepy', '129 Kč'],
-    ['0,75 l Veltlínské zelené Habánské sklepy', '129 Kč'],
-    ['0,5 l Rum Božkov', '188 Kč'],
-    ['0,5 l Vodka Božkov', '188 Kč'],
-    ['1,5 l Coca cola', '42 Kč'],
-    ['150 g Brambůrky dle nabídky', '28 Kč'],
+    ['Pivo', '0,5 l Pivo 10 plech dle nabídky', '24 Kč'],
+    ['Pivo', '0,5 l Pivo 12 plech dle nabídky', '29 Kč'],
+    ['Ostatní nápoje', '0,33 l Frisko dle nabídky', '28 Kč'],
+    ['Ostatní nápoje', '1 l Sklepmistr dle nabídky', '83 Kč'],
+    ['Víno', '0,75 l Rulandské modré Rosé Habánské sklepy', '129 Kč'],
+    ['Víno', '0,75 l Zweireltrebe rosé Habánské sklepy', '129 Kč'],
+    ['Víno', '0,75 l Veltlínské zelené Habánské sklepy', '129 Kč'],
+    ['Destiláty', '0,5 l Rum Božkov', '188 Kč'],
+    ['Destiláty', '0,5 l Vodka Božkov', '188 Kč'],
+    ['Nealko', '1,5 l Coca cola', '42 Kč'],
+    ['Občerstvení', '150 g Brambůrky dle nabídky', '28 Kč'],
   ]
-  assert.equal((html.match(/<article class="service-card">/g) ?? []).length, products.length)
-  for (const [product, price] of products) {
-    assert.ok(html.includes(`<h2>${product}</h2><p>${price}</p>`), product)
+  assert.equal((html.match(/<article class="product-card">/g) ?? []).length, products.length)
+  for (const [category, product, price] of products) {
+    assert.ok(html.includes(`<span class="product-category">${category}</span><h2>${product}</h2><p class="product-price">${price}</p>`), product)
   }
+  assert.ok(html.includes('<aside class="product-notice">'))
+  assert.ok(!html.includes('class="service-number"'))
   assert.ok(html.includes('Ceník platný od 1. 4. 2025'))
   assert.ok(html.includes('připočítává cena za dopravu'))
   assert.ok(html.includes('pouze osobám starším 18 let'))

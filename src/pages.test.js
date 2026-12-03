@@ -39,6 +39,8 @@ test('public pages use descriptive card labels without draft notices or serial n
     assert.ok(!html.includes('class="service-number"'), path)
     assert.ok(!html.includes('class="about-vehicle-number"'), path)
     assert.doesNotMatch(html, />0[1-9]\s*\//)
+    assert.ok(!html.includes('Masarykovo náměstí 7'), path)
+    assert.ok(!html.includes('Pohoří 235'), path)
   }
 })
 
@@ -169,8 +171,10 @@ test('verified company details replace placeholders and only two home areas are 
   assert.ok(areas.includes('Třebechovice pod Orebem'))
   assert.ok(areas.includes('Pohoří u Dobrušky'))
   const contact = renderPage(template, '/kontakt/')
-  assert.ok(contact.includes('Masarykovo náměstí 7'))
-  assert.ok(contact.includes('Pohoří 235'))
+  assert.ok(contact.includes('Oblast Třebechovice pod Orebem'))
+  assert.ok(contact.includes('Oblast Pohoří u Dobrušky'))
+  assert.ok(!contact.includes('Masarykovo náměstí 7'))
+  assert.ok(!contact.includes('Pohoří 235'))
   const services = renderPage(template, '/sluzby/jizdy/')
   assert.ok(services.includes('Na letiště a za hranice'))
   assert.ok(services.includes('K lékaři a zpátky'))

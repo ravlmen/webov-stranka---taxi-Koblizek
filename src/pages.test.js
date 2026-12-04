@@ -215,7 +215,8 @@ test('built subpages exist as independent HTML with valid local assets', () => {
       const distAsset = basePrefix && asset.startsWith(basePrefix) ? asset.slice(basePrefix.length) : asset
       assert.ok(existsSync(new URL(`../dist${distAsset}`, import.meta.url)), asset)
     }
-    assert.ok(existsSync(new URL('../dist/logo-taxi-koblizek.png', import.meta.url)))
+    assert.ok(html.includes(`src="${basePrefix}/logo-taxi-koblizek-nove.png"`), path)
+    assert.ok(existsSync(new URL('../dist/logo-taxi-koblizek-nove.png', import.meta.url)))
     if (pages[path]) assert.ok(html.includes(`<h1>${pages[path].title}</h1>`), path)
   }
 })
@@ -226,6 +227,7 @@ test('homepage includes the video and a separate photo gallery in both supported
   assert.ok(!html.includes(`poster="${basePrefix}/taxi-koblizek-auta.webp"`))
   assert.ok(html.includes(`src="${basePrefix}/taxi-koblizek-auta.webp"`))
   assert.ok(html.includes('class="photo-gallery"'))
+  assert.ok(html.includes(`class="hero-brand-logo" src="${basePrefix}/logo-taxi-koblizek-nove.png"`))
   assert.ok(html.includes('s Koblížkem<br />a jeho týmem'))
   assert.ok(html.includes(`src="${basePrefix}/taxi-koblizek-pohori.jpg" alt="Řidič s vozem Taxi Koblížek v Pohoří u Dobrušky"`))
   assert.ok(html.includes('<span class="story-location">Pohoří u Dobrušky</span>'))

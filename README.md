@@ -48,7 +48,7 @@ sestaví a nasadí na GitHub Pages. Pro tento repozitář bude adresa
   Podstránky mají vlastní titulek, popis a hlavní nadpis.
 - Karty, tlačítka a nabídky mají zaoblený styl inspirovaný aplikací;
   kód ani zdroje objednávkové aplikace se nepoužívají.
-- Logo Taxi Koblížek je součástí hlavičky; jeho výřez má průhledné pozadí a je uložen v `public/logo-taxi-koblizek.png`.
+- Logo Taxi Koblížek v hlavičce a na úvodní stránce je uloženo v `public/logo-taxi-koblizek-nove.png`.
 - V úvodní části je video `public/taxi-koblizek-uvod.mp4`, upravené pro web
   do rozlišení Full HD se zachovaným zvukem. Fotogalerie níže na
   stránce zatím obsahuje jednu fotografii `public/taxi-koblizek-auta.webp`.

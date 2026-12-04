@@ -104,7 +104,7 @@ test('delivery service links to the local price list from the homepage and main 
       assert.ok(services)
       assert.ok(services.includes('<h3>Dovoz nápojů a cigaret</h3>'))
       assert.ok(services.includes(`href="${url}">Ceník nápojů a cigaret`))
-      assert.ok(services.includes('pouze osobám starším 18 let'))
+      assert.ok(services.includes('Prodej alkoholu a tabákových výrobků osobám mladším 18 let je zakázán.'))
     }
   }
 })
@@ -132,7 +132,11 @@ test('delivery price list contains the complete sourced assortment and prices', 
   assert.ok(!html.includes('class="service-number"'))
   assert.ok(html.includes('Ceník platný od 1. 4. 2025'))
   assert.ok(html.includes('připočítává cena za dopravu'))
-  assert.ok(html.includes('pouze osobám starším 18 let'))
+  assert.ok(html.includes('Prodej alkoholu a tabákových výrobků osobám mladším 18 let je zakázán.'))
+  assert.ok(html.includes('Při předání ověřujeme věk podle dokladu totožnosti. Bez ověření věku zboží nepředáme.'))
+  assert.ok(html.indexOf('Prodej alkoholu a tabákových výrobků osobám mladším 18 let je zakázán.') < html.indexOf('<article class="product-card">'))
+  assert.ok(html.includes('Pavel Koblížek, IČO 72793350, místo podnikání Pražská třída 6/62, Hradec Králové.'))
+  assert.ok(html.includes('href="https://www.zakonyprolidi.cz/cs/2017-65"'))
 })
 
 test('all regional price lists show the provided rates and conditions', () => {
@@ -159,7 +163,8 @@ test('verified company details replace placeholders and only two home areas are 
   for (const path of ['/', ...Object.keys(pages)]) {
     const html = renderPage(template, path)
     assert.ok(html.includes('Pavel Koblížek · IČO 72793350'), path)
-    assert.ok(html.includes('href="mailto:koblizek@taxikoblizek.cz"'), path)
+    assert.ok(html.includes('href="mailto:info@taxikoblizek.cz"'), path)
+    assert.ok(!html.includes('koblizek@taxikoblizek.cz'), path)
     assert.ok(!html.includes('href="/cenik/tyniste/"'), path)
     assert.ok(!html.includes('Náš příběh doplníme'), path)
     assert.ok(!html.includes('Vyzkoušet vlastní video'), path)
@@ -222,11 +227,15 @@ test('homepage includes the video and a separate photo gallery in both supported
   assert.ok(html.includes(`src="${basePrefix}/taxi-koblizek-auta.webp"`))
   assert.ok(html.includes('class="photo-gallery"'))
   assert.ok(html.includes('s Koblížkem<br />a jeho týmem'))
-  assert.ok(html.includes(`src="${basePrefix}/taxi-koblizek-video.mp4"`))
-  assert.ok(html.includes(`href="${basePrefix}/taxi-koblizek-video.mp4"`))
+  assert.ok(html.includes(`src="${basePrefix}/taxi-koblizek-pohori.jpg" alt="Řidič s vozem Taxi Koblížek v Pohoří u Dobrušky"`))
+  assert.ok(html.includes('<span class="story-location">Pohoří u Dobrušky</span>'))
+  assert.ok(existsSync(new URL('../dist/taxi-koblizek-pohori.jpg', import.meta.url)))
+  assert.ok(html.includes(`src="${basePrefix}/taxi-koblizek-uvod.mp4"`))
+  assert.ok(html.includes(`href="${basePrefix}/taxi-koblizek-uvod.mp4"`))
+  assert.ok(!html.includes('taxi-koblizek-video.mp4'))
   assert.ok(html.includes('aria-label="Video Taxi Koblížek"'))
   assert.ok(existsSync(new URL('../dist/taxi-koblizek-auta.webp', import.meta.url)))
-  assert.ok(existsSync(new URL('../dist/taxi-koblizek-video.mp4', import.meta.url)))
+  assert.ok(existsSync(new URL('../dist/taxi-koblizek-uvod.mp4', import.meta.url)))
 })
 
 test('reservation page offers a guest form with SMS verification and no online price or payment', () => {

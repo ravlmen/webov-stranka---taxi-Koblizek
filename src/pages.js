@@ -42,7 +42,7 @@ export const pages = {
   '/cenik/napoje-a-cigarety/': {
     title: 'Ceník nápojů a cigaret',
     category: 'Dovoz',
-    intro: 'Ceník platný od 1. 4. 2025. K ceně nápojů nebo cigaret se připočítává cena za dopravu dle aktuálního ceníku taxi služby. Alkohol a tabákové výrobky jsou určeny pouze osobám starším 18 let.',
+    intro: 'Ceník platný od 1. 4. 2025. K ceně nápojů nebo cigaret se připočítává cena za dopravu dle aktuálního ceníku taxi služby. Prodej alkoholu a tabákových výrobků osobám mladším 18 let je zakázán.',
     cards: [
       ['Pivo', '0,5 l Pivo 10 plech dle nabídky', '24 Kč'],
       ['Pivo', '0,5 l Pivo 12 plech dle nabídky', '29 Kč'],
@@ -123,7 +123,7 @@ export const pages = {
     cards: [
       ['Třebechovice pod Orebem', '<a class="detail-phone" href="tel:+420777182346">777 182 346 ↗</a>'],
       ['Pohoří u Dobrušky', '<a class="detail-phone" href="tel:+420601182346">601 182 346 ↗</a>'],
-      ['Napište nám', '<a class="detail-phone" href="mailto:koblizek@taxikoblizek.cz">koblizek@taxikoblizek.cz</a>'],
+      ['Napište nám', '<a class="detail-phone" href="mailto:info@taxikoblizek.cz">info@taxikoblizek.cz</a>'],
       ['Oblast Třebechovice pod Orebem', 'Jízdy objednávejte na telefonním čísle 777 182 346. Místo vyzvednutí si vždy domluvte při objednávce.'],
       ['Oblast Pohoří u Dobrušky', 'Jízdy objednávejte na telefonním čísle 601 182 346. Místo vyzvednutí si vždy domluvte při objednávce.'],
       ['Provozovatel', 'Pavel Koblížek · IČO 72793350. Místo podnikání: Pražská třída 6/62, Hradec Králové.'],
@@ -179,7 +179,7 @@ export function renderPage(html, pathname, base = '/') {
   let result = html.replaceAll(' aria-current="page"', '')
   if (page) {
     const cards = page.content ? '' : page.productList
-      ? `<div class="product-page"><aside class="product-notice"><span class="product-notice-mark" aria-hidden="true">↗</span><div><h2>Dovezeme až k vám</h2><p>K ceně zboží se připočítává doprava podle aktuálního ceníku taxi služby.</p></div><p class="product-age">Alkohol a tabákové výrobky prodáváme pouze osobám starším 18 let.</p></aside><div class="product-grid">${page.cards.map(([category, title, price]) => `<article class="product-card"><span class="product-category">${category}</span><h2>${title}</h2><p class="product-price">${price}</p></article>`).join('')}</div></div>`
+      ? `<div class="product-page"><aside class="product-notice"><span class="product-notice-mark" aria-hidden="true">↗</span><div><h2>Dovezeme až k vám</h2><p>K ceně zboží se připočítává doprava podle aktuálního ceníku taxi služby.</p></div><p class="product-age"><strong>Prodej alkoholu a tabákových výrobků osobám mladším 18 let je zakázán.</strong> Při předání ověřujeme věk podle dokladu totožnosti. Bez ověření věku zboží nepředáme.</p></aside><div class="product-grid">${page.cards.map(([category, title, price]) => `<article class="product-card"><span class="product-category">${category}</span><h2>${title}</h2><p class="product-price">${price}</p></article>`).join('')}</div><div class="product-legal"><p>Provozovatel: Pavel Koblížek, IČO 72793350, místo podnikání Pražská třída 6/62, Hradec Králové.</p><p>Věkové omezení vyplývá ze <a href="https://www.zakonyprolidi.cz/cs/2017-65">zákona č. 65/2017 Sb.</a></p></div></div>`
       : `<div class="service-grid">${page.cards.map(([title, text]) => `<article class="service-card"><h2>${title}</h2><p>${text}</p></article>`).join('')}</div>`
     const content = `<main id="main-content"><section class="page-hero"><div class="section-shell"><div class="breadcrumbs"><a href="/">Úvod</a><span>/</span><span>${page.category}</span></div><p class="eyebrow">${page.category}</p><h1>${page.title}</h1><p class="page-intro">${page.intro}</p></div></section><section class="section-shell page-body">${page.content ?? `${cards}<div class="page-actions">${page.action}<a class="text-link" href="/">Zpět na úvod ↗</a></div>`}</section></main>`
     result = result.replace(/<main>[\s\S]*?<\/main>/, content)

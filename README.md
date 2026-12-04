@@ -49,16 +49,21 @@ sestaví a nasadí na GitHub Pages. Pro tento repozitář bude adresa
 - Karty, tlačítka a nabídky mají zaoblený styl inspirovaný aplikací;
   kód ani zdroje objednávkové aplikace se nepoužívají.
 - Logo Taxi Koblížek je součástí hlavičky; jeho výřez má průhledné pozadí a je uložen v `public/logo-taxi-koblizek.png`.
-- V úvodní části je video `public/taxi-koblizek-video.mp4`. Fotogalerie níže na
+- V úvodní části je video `public/taxi-koblizek-uvod.mp4`, upravené pro web
+  do rozlišení Full HD se zachovaným zvukem. Fotogalerie níže na
   stránce zatím obsahuje jednu fotografii `public/taxi-koblizek-auta.webp`.
   Další fotografie flotily se přidávají jako prvky `.gallery-slide` v `index.html`;
   po přidání druhého snímku se sama zapne galerie se střídáním, šipkami a možností
   pozastavení. Změnu pohybu zastaví také nastavení omezeného pohybu v zařízení.
 - Číslované štítky z nabídkových karet jsou odstraněné; dlaždice mají popisné názvy.
   Ceník nápojů a cigaret používá samostatné produktové karty s kategorií, názvem,
-  cenou a upozorněním na dopravu a prodej od 18 let.
-- Sekce Příběh představuje Pavla Koblížka a jeho tým se skutečnou fotografií
-  vozidel. Původní zkušební nahrávání místního videa bylo odstraněno; video v úvodu zůstává.
+  cenou a upozorněním na dopravu, zákaz prodeje mladším 18 let a kontrolu věku
+  při předání. Upozornění samo o sobě nezajišťuje splnění zákonných povinností:
+  při prodeji tabákových výrobků na dálku § 6 zákona č. 65/2017 Sb. vyžaduje
+  elektronický systém jednoznačného ověření věku a oznámení ministerstvu zdravotnictví.
+- Sekce Příběh na úvodní stránce představuje Pavla Koblížka a jeho tým s fotografií
+  z Pohoří u Dobrušky (`public/taxi-koblizek-pohori.jpg`). Původní zkušební
+  nahrávání místního videa bylo odstraněno; video v úvodu zůstává.
 - Stránka `/o-nas/` představuje tým, domovské oblasti, tři vozy a možnosti objednání.
   Na delší cesty zmiňuje novější vozy Opel Insignia; Ford Focus 2004 je představený
   jako „Fofr taxi“. Údaje o flotile a zaměření vozů vycházejí ze zadání provozovatele.
@@ -97,7 +102,7 @@ Texty o službách a provozovateli jsou nově formulované podle veřejných úd
   přeprava po ČR i do zahraničí, region, Wi-Fi během jízdy.
 - [Oficiální kontakt](https://www.taxikoblizek.cz/kontaktujte-me/) a
   [identifikace provozovatele ve VOP](https://www.taxikoblizek.cz/vseobecne-obchodni-podminky-vop-pro-uzivani-mobilni-aplikace-a-prepravnich-sluzeb/):
-  Pavel Koblížek, IČO 72793350, dvě telefonní čísla, e-mail koblizek@taxikoblizek.cz.
+  Pavel Koblížek, IČO 72793350, dvě telefonní čísla, e-mail info@taxikoblizek.cz.
   Adresa na kontaktní stránce obsahuje rozporné PSČ; na novém webu se proto PSČ neuvádí.
 - [Profil Třebechovic na Firmy.cz](https://www.firmy.cz/detail/2453465-taxi-koblizek-trebechovice-pod-orebem.html):
   základna, letiště, cesty k lékaři a možnost individuálních cen pravidelných cest.

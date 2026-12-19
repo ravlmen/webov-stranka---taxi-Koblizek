@@ -41,7 +41,7 @@ sestaví a nasadí na GitHub Pages. Pro tento repozitář bude adresa
   Global Payments a hotově. Loga karet pocházejí ze sady
   [Payrexx payment-logos](https://github.com/payrexx/payment-logos) (CC0);
   logo brány je z [oficiální sady Global Payments](https://developer.globalpayments.com/ecommerce/resources/logos).
-- Web obsahuje devět samostatných podstránek.
+- Web obsahuje deset samostatných podstránek.
   Vite při sestavení vytváří každou jako vlastní HTML soubor v adresáři s
   `index.html`; přímé otevření i obnovení podstránky funguje na statickém hostingu.
   Obsah stránek je v `src/pages.js`, společná hlavička a úvod v `index.html`.
@@ -78,7 +78,24 @@ sestaví a nasadí na GitHub Pages. Pro tento repozitář bude adresa
   nabízí registrace v aplikaci. Změna údajů vyžaduje novou kontrolu dostupnosti, změna
   telefonu nové ověření. Po výpadku sítě se rezervace odesílá znovu se stejným tokenem
   i daty. Server musí mít na CORS allowlistu adresu tohoto webu.
-- Žádná skutečná administrace, přihlášení ani serverové nahrávání zatím neexistují.
+- Stránka `/darkove-poukazy/` nabízí nákup poukazu bez zákaznického účtu a sdílí
+  API `https://app.taxikoblizek.cz/api/terms/current` a
+  `https://app.taxikoblizek.cz/api/vouchers/purchase` s aplikací. Načítá aktuální
+  přednastavené částky, limit od 100 Kč, podmínky, bonus a dostupnost nákupu
+  z aplikace; vlastní částka je zadána v celých korunách. Požadavek neodesílá
+  přihlašovací cookies. Aplikace má finanční platby standardně vypnuté a povolí
+  je pouze v testovacím režimu s testovací GP webpay. Po zaplacení aplikace
+  posílá poukaz a potvrzení pouze na e-mail kupujícího.
+  Pro místní propojení webu s lokální aplikací lze v necommitovaném `.env.local`
+  nastavit `VITE_TAXI_API_BASE=http://127.0.0.1:3000/api`; výchozí adresa zůstává
+  veřejná aplikace. Toto nastavení samo o sobě finanční platby neaktivuje.
+  Náhledy na `127.0.0.1:5173` a `127.0.0.1:4173` povoluje backend pouze mimo
+  produkční režim.
+- Veřejný web nemá vlastní administraci ani přihlášení; finanční přehled a
+  předvolby poukazů spravuje majitel v dispečinku. Web nepodporuje serverové
+  nahrávání. Je statický obsah verzovaný v Gitu/GitHub Pages a nepotřebuje
+  vlastní databázi ani persistentní disk; zálohování se řeší verzováním zdrojů
+  a GitHub Actions workflow, ne samostatným databázovým jobem.
 - Texty jsou návrhové a před zveřejněním je musí provozovatel schválit.
 - Telefonní čísla a oblasti vycházejí ze současného veřejného webu.
 - Domovské oblasti jsou pouze Třebechovice pod Orebem a Pohoří u Dobrušky.

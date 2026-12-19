@@ -1,5 +1,6 @@
 import { initGallery } from './gallery.js'
 import { initReservation } from './reservation.js'
+import { initGiftVoucherPurchase } from './giftVoucher.js'
 
 const menuButton = document.querySelector('.menu-toggle')
 const navigation = document.querySelector('#navigation')
@@ -62,6 +63,9 @@ document.querySelector('#year').textContent = String(new Date().getFullYear())
 
 const reservationForm = document.querySelector('#reservation-form')
 if (reservationForm) initReservation(reservationForm)
+
+const giftVoucherForm = document.querySelector('#gift-voucher-form')
+if (giftVoucherForm) initGiftVoucherPurchase(giftVoucherForm)
 
 for (const gallery of document.querySelectorAll('.photo-gallery')) {
   initGallery(gallery)

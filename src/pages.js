@@ -2,6 +2,46 @@ const appUrl = 'https://app.taxikoblizek.cz'
 const contactAction = '<a class="button button-dark" href="/kontakt/">Domluvit jízdu ↗</a>'
 
 export const pages = {
+  '/darkove-poukazy/': {
+    title: 'Dárkové poukazy Taxi Koblížek',
+    category: 'Dárek',
+    intro: 'Darujte kredit na jízdy s Taxi Koblížek. Poukaz zaplatíte online bez registrace a po potvrzení platby ho pošleme kupujícímu e-mailem.',
+    content: `<div class="gift-voucher-layout">
+      <form class="gift-voucher-form" id="gift-voucher-form">
+        <h2>Objednat dárkový poukaz</h2>
+        <fieldset class="gift-voucher-presets">
+          <legend>Vyberte hodnotu poukazu</legend>
+          <div id="gift-voucher-presets" class="gift-voucher-preset-list" aria-label="Přednastavené hodnoty poukazu"></div>
+        </fieldset>
+        <label class="form-field" for="gift-voucher-amount"><span>Vlastní částka, kterou zaplatíte <small>(od 100 Kč)</small></span><input id="gift-voucher-amount" type="number" min="100" max="50000" step="1" value="1000" required></label>
+        <label class="form-field" for="gift-voucher-email"><span>E-mail kupujícího</span><input id="gift-voucher-email" type="email" maxlength="254" autocomplete="email" required></label>
+        <label class="form-field" for="gift-voucher-recipient"><span>Jméno obdarovaného <small>(nepovinné)</small></span><input id="gift-voucher-recipient" type="text" maxlength="80"></label>
+        <label class="form-field" for="gift-voucher-message"><span>Věnování <small>(nepovinné)</small></span><textarea id="gift-voucher-message" maxlength="500" rows="3"></textarea></label>
+        <div class="gift-voucher-total" aria-live="polite">
+          <span>Bonus k poukazu <strong id="gift-voucher-bonus">0 Kč</strong></span>
+          <span>Hodnota poukazu <strong id="gift-voucher-total">1 100 Kč</strong></span>
+        </div>
+        <details id="gift-voucher-terms" hidden>
+          <summary id="gift-voucher-terms-title"></summary>
+          <div id="gift-voucher-terms-content"></div>
+        </details>
+        <label id="gift-voucher-accepted-label" class="gift-voucher-acceptance" hidden>
+          <input id="gift-voucher-accepted" type="checkbox">
+          <span>Souhlasím s uvedenými obchodními podmínkami.</span>
+        </label>
+        <p id="gift-voucher-status" class="gift-voucher-status" role="status" aria-live="polite"></p>
+        <p id="gift-voucher-error" class="gift-voucher-error" role="alert"></p>
+        <button class="button button-dark" type="submit" disabled>Pokračovat k platbě</button>
+        <p class="gift-voucher-note"><span id="gift-voucher-validity">Poukaz je platný jeden rok od vystavení.</span> PDF poukazu i potvrzení o platbě pošleme pouze na e-mail kupujícího.</p>
+      </form>
+      <aside class="gift-voucher-preview">
+        <p class="eyebrow">TAXI KOBLÍŽEK</p>
+        <h2>DÁRKOVÝ POUKAZ</h2>
+        <strong id="gift-voucher-total-preview">1 100 Kč</strong>
+        <p>Na cesty po našem kraji i dál.</p>
+      </aside>
+    </div>`,
+  },
   '/sluzby/jizdy/': {
     title: 'Jízdy po městě a okolí',
     category: 'Služby',

@@ -7,8 +7,8 @@ const template = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
 const base = process.env.GITHUB_PAGES === 'true' ? '/webov-stranka---taxi-Koblizek/' : '/'
 const basePrefix = base === '/' ? '' : base.slice(0, -1)
 
-test('all nine subpages render unique titles, descriptions and main headings', () => {
-  assert.equal(Object.keys(pages).length, 9)
+test('all ten subpages render unique titles, descriptions and main headings', () => {
+  assert.equal(Object.keys(pages).length, 10)
   for (const [path, page] of Object.entries(pages)) {
     const html = renderPage(template, path)
     assert.ok(html.includes(`<title>${page.title} — Taxi Koblížek</title>`), path)
@@ -18,6 +18,28 @@ test('all nine subpages render unique titles, descriptions and main headings', (
     assert.ok(!html.includes('id="video-file"'), path)
     assert.equal(renderPage(template, path.slice(0, -1)), html, path)
   }
+})
+
+test('gift voucher page contains a purchase form with payment and terms states', () => {
+  const html = renderPage(template, '/darkove-poukazy/')
+  for (const text of [
+    'id="gift-voucher-form"',
+    'id="gift-voucher-presets"',
+    'id="gift-voucher-amount"',
+    'min="100"',
+    'Vlastní částka',
+    'id="gift-voucher-email"',
+    'id="gift-voucher-recipient"',
+    'id="gift-voucher-message"',
+    'id="gift-voucher-terms"',
+    'id="gift-voucher-accepted"',
+    'id="gift-voucher-status"',
+    'id="gift-voucher-error"',
+    'Pokračovat k platbě',
+    'PDF poukazu i potvrzení o platbě pošleme pouze na e-mail kupujícího.',
+  ]) assert.ok(html.includes(text), text)
+  assert.ok(html.includes('href="/darkove-poukazy/" aria-current="page">Dárkové poukazy'))
+  assert.ok(renderPage(template, '/').includes('href="/darkove-poukazy/">Koupit dárkový poukaz'))
 })
 
 test('GitHub Pages base prefixes local links without changing external links', () => {
@@ -62,7 +84,7 @@ test('about page promotes the team, all three vehicles, longer rides and booking
   const home = renderPage(template, '/')
   assert.ok(home.includes('Na delší cesty vyrážíme novějšími vozy Opel Insignia.'))
   assert.ok(home.includes('href="/o-nas/#vozovy-park">Poznat naši flotilu'))
-  assert.equal((home.match(/class="service-kicker"/g) ?? []).length, 6)
+  assert.equal((home.match(/class="service-kicker"/g) ?? []).length, 7)
   assert.doesNotMatch(home, /\b0[1-9]\s*\/\s/)
 })
 

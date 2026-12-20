@@ -13,7 +13,7 @@ export const pages = {
           <legend>Vyberte hodnotu poukazu</legend>
           <div id="gift-voucher-presets" class="gift-voucher-preset-list" aria-label="Přednastavené hodnoty poukazu"></div>
         </fieldset>
-        <label class="form-field" for="gift-voucher-amount"><span>Vlastní částka, kterou zaplatíte <small>(od 100 Kč)</small></span><input id="gift-voucher-amount" type="number" min="100" max="50000" step="1" value="1000" required></label>
+        <label class="form-field" for="gift-voucher-amount"><span>Vlastní částka, kterou zaplatíte</span><input id="gift-voucher-amount" type="number" min="100" max="50000" step="1" value="1000" required></label>
         <label class="form-field" for="gift-voucher-email"><span>E-mail kupujícího</span><input id="gift-voucher-email" type="email" maxlength="254" autocomplete="email" required></label>
         <label class="form-field" for="gift-voucher-recipient"><span>Jméno obdarovaného <small>(nepovinné)</small></span><input id="gift-voucher-recipient" type="text" maxlength="80"></label>
         <label class="form-field" for="gift-voucher-message"><span>Věnování <small>(nepovinné)</small></span><textarea id="gift-voucher-message" maxlength="500" rows="3"></textarea></label>

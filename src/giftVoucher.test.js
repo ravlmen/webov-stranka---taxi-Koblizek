@@ -147,7 +147,7 @@ test('gift voucher form requires agreement to the published terms', async () => 
   assert.equal(controls.get('[type="submit"]').disabled, false)
 })
 
-test('gift voucher form renders server presets and allows custom amounts from 100 Kč', async () => {
+test('gift voucher form renders server presets and allows custom amounts from 1 Kč', async () => {
   const controls = new Map()
   const listeners = new Map()
   const presets = {
@@ -184,7 +184,7 @@ test('gift voucher form renders server presets and allows custom amounts from 10
         terms: null,
         purchaseEnabled: true,
         voucherSettings: {
-          minimumCzk: 100, maximumCzk: 50000, presetAmountsCzk: [300, 500, 1000, 2000],
+          minimumCzk: 1, maximumCzk: 50000, presetAmountsCzk: [300, 500, 1000, 2000],
           bonusThresholdCzk: 1000, bonusPercent: 10, validityDays: 365,
         },
       }),
@@ -197,10 +197,34 @@ test('gift voucher form renders server presets and allows custom amounts from 10
   await new Promise((resolve) => setTimeout(resolve, 0))
 
   assert.deepEqual(presets.children.map((button) => button.textContent), ['300 Kč', '500 Kč', '1 000 Kč', '2 000 Kč'])
-  assert.equal(controls.get('#gift-voucher-amount').min, '100')
-  controls.get('#gift-voucher-amount').value = '750'
+  assert.equal(controls.get('#gift-voucher-amount').min, '1')
+  controls.get('#gift-voucher-amount').value = '1'
   controls.get('#gift-voucher-amount').oninput()
   await listeners.get('submit')({ preventDefault() {} })
-  assert.equal(purchaseRequest.amountCzk, 750)
+  assert.equal(purchaseRequest.amountCzk, 1)
   assert.equal(controls.get('[type="submit"]').disabled, false)
+})
+
+test('returning from checkout does not itself claim that payment succeeded', async () => {
+  const controls = new Map()
+  for (const selector of [
+    '#gift-voucher-amount', '#gift-voucher-email', '#gift-voucher-recipient', '#gift-voucher-message',
+    '#gift-voucher-terms', '#gift-voucher-terms-title', '#gift-voucher-terms-content',
+    '#gift-voucher-accepted', '#gift-voucher-accepted-label', '#gift-voucher-total',
+    '#gift-voucher-total-preview', '#gift-voucher-validity', '#gift-voucher-bonus',
+    '#gift-voucher-status', '#gift-voucher-error', '[type="submit"]',
+  ]) controls.set(selector, { value: selector === '#gift-voucher-amount' ? '1000' : '', addEventListener() {} })
+  const form = {
+    querySelector: (selector) => controls.get(selector),
+    addEventListener() {},
+  }
+  initGiftVoucherPurchase(form, {
+    locationRef: { search: '?financialPayment=returned' },
+    api: {
+      getTerms: async () => ({ terms: null, purchaseEnabled: true }),
+      purchase: async () => assert.fail('Návrat nesmí zahájit další nákup.'),
+    },
+  })
+  await new Promise((resolve) => setTimeout(resolve, 0))
+  assert.match(controls.get('#gift-voucher-status').textContent, /^Pokud byla platba úspěšně potvrzena/)
 })

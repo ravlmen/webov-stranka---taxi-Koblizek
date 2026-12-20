@@ -55,6 +55,7 @@ export function submitGpCheckout(action, fields, documentRef) {
 export function initGiftVoucherPurchase(form, {
   api = createGiftVoucherApi(),
   documentRef = globalThis.document,
+  locationRef = globalThis.location,
 } = {}) {
   const amount = form.querySelector('#gift-voucher-amount')
   const presets = form.querySelector('#gift-voucher-presets')
@@ -132,7 +133,7 @@ export function initGiftVoucherPurchase(form, {
     if (result.voucherSettings) {
       const receivedSettings = result.voucherSettings
       const presetAmountsCzk = receivedSettings.presetAmountsCzk ?? settings.presetAmountsCzk
-      if (!Number.isSafeInteger(receivedSettings.minimumCzk) || receivedSettings.minimumCzk < 100
+      if (!Number.isSafeInteger(receivedSettings.minimumCzk) || receivedSettings.minimumCzk < 1
         || !Number.isSafeInteger(receivedSettings.maximumCzk) || receivedSettings.maximumCzk < receivedSettings.minimumCzk
         || !Number.isSafeInteger(receivedSettings.bonusThresholdCzk) || receivedSettings.bonusThresholdCzk < 1
         || !Number.isSafeInteger(receivedSettings.bonusPercent) || receivedSettings.bonusPercent < 0
@@ -157,7 +158,9 @@ export function initGiftVoucherPurchase(form, {
       termsPanel.hidden = false
       acceptedLabel.hidden = false
     }
-    if (!purchaseEnabled) status.textContent = 'Online nákup poukazů není aktuálně aktivní.'
+    if (new URLSearchParams(locationRef?.search ?? '').get('financialPayment') === 'returned') {
+      status.textContent = 'Pokud byla platba úspěšně potvrzena, zašleme poukaz a doklad na zadaný e-mail.'
+    } else if (!purchaseEnabled) status.textContent = 'Online nákup poukazů není aktuálně aktivní.'
   }).catch((loadError) => {
     termsFailed = true
     error.textContent = loadError instanceof Error ? loadError.message : 'Obchodní podmínky se nepodařilo načíst.'

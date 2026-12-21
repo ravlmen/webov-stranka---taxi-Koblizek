@@ -242,10 +242,12 @@ test('gift voucher preview updates amount, design, recipient and dedication live
     '#gift-voucher-recipient', '#gift-voucher-message', '#gift-voucher-terms',
     '#gift-voucher-terms-title', '#gift-voucher-terms-content', '#gift-voucher-accepted',
     '#gift-voucher-accepted-label', '#gift-voucher-total', '#gift-voucher-total-preview',
-    '#gift-voucher-preview-art', '#gift-voucher-preview-image',
+    '#gift-voucher-preview-art', '#gift-voucher-preview-image', '#gift-voucher-preview-personalization',
+    '#gift-voucher-preview-imprint', '#gift-voucher-preview-imprint-recipient',
+    '#gift-voucher-preview-imprint-message',
     '#gift-voucher-preview-recipient', '#gift-voucher-preview-recipient-name',
     '#gift-voucher-preview-message', '#gift-voucher-preview-message-text',
-    '#gift-voucher-preview-placeholder', '#gift-voucher-validity', '#gift-voucher-bonus',
+    '#gift-voucher-validity', '#gift-voucher-bonus',
     '#gift-voucher-status', '#gift-voucher-error', '[type="submit"]',
   ]
   for (const selector of selectors) controls.set(selector,
@@ -260,37 +262,56 @@ test('gift voucher preview updates amount, design, recipient and dedication live
   } })
   await new Promise((resolve) => setTimeout(resolve, 0))
 
-  assert.equal(controls.get('#gift-voucher-total-preview').textContent, `${new Intl.NumberFormat('cs-CZ').format(1100)} Kč`)
+  assert.equal(controls.get('#gift-voucher-total-preview').textContent, new Intl.NumberFormat('cs-CZ').format(1100))
   assert.equal(controls.get('#gift-voucher-preview-art').dataset.design, 'bonus')
+  assert.equal(controls.get('#gift-voucher-preview-personalization').hidden, true)
+  assert.equal(controls.get('#gift-voucher-preview-imprint').hidden, true)
   assert.equal(controls.get('#gift-voucher-preview-recipient').hidden, true)
   assert.equal(controls.get('#gift-voucher-preview-message').hidden, true)
-  assert.equal(controls.get('#gift-voucher-preview-placeholder').hidden, false)
 
   const recipient = controls.get('#gift-voucher-recipient')
   recipient.value = '  Jana Nováková  '
   recipient.oninput()
   assert.equal(controls.get('#gift-voucher-preview-recipient-name').textContent, 'Jana Nováková')
   assert.equal(controls.get('#gift-voucher-preview-recipient').hidden, false)
+  assert.equal(controls.get('#gift-voucher-preview-personalization').hidden, false)
+  assert.equal(controls.get('#gift-voucher-preview-imprint-recipient').textContent, 'Pro: Jana Nováková')
 
   const dedication = controls.get('#gift-voucher-message')
-  dedication.value = 'Přejeme krásný výlet a bezpečnou cestu.'
+  dedication.value = 'Přejeme krásný výlet a bezpečnou cestu. '.repeat(12)
   dedication.oninput()
-  assert.equal(controls.get('#gift-voucher-preview-message-text').textContent, dedication.value)
+  assert.equal(controls.get('#gift-voucher-preview-message-text').textContent, dedication.value.trim())
   assert.equal(controls.get('#gift-voucher-preview-message').hidden, false)
+  assert.equal(
+    controls.get('#gift-voucher-preview-imprint-message').textContent,
+    `${Array.from(dedication.value).slice(0, 32).join('').trimEnd()}…`,
+  )
 
   const amount = controls.get('#gift-voucher-amount')
-  amount.value = '500'
-  amount.oninput()
-  assert.equal(controls.get('#gift-voucher-total-preview').textContent, '500 Kč')
-  assert.equal(controls.get('#gift-voucher-preview-art').dataset.design, 'standard')
+  for (const [paid, expectedValue, expectedDesign] of [
+    [200, 200, 'standard'],
+    [999, 999, 'standard'],
+    [1000, 1100, 'bonus'],
+    [2000, 2200, 'bonus'],
+  ]) {
+    amount.value = String(paid)
+    amount.oninput()
+    assert.equal(
+      controls.get('#gift-voucher-total-preview').textContent,
+      new Intl.NumberFormat('cs-CZ').format(expectedValue),
+    )
+    assert.equal(controls.get('#gift-voucher-preview-art').dataset.design, expectedDesign)
+    assert.ok(controls.get('#gift-voucher-preview-image').src.endsWith(`gift-voucher-${expectedDesign}.png`))
+  }
 
   recipient.value = ''
   dedication.value = ''
   recipient.oninput()
   dedication.oninput()
+  assert.equal(controls.get('#gift-voucher-preview-personalization').hidden, true)
+  assert.equal(controls.get('#gift-voucher-preview-imprint').hidden, true)
   assert.equal(controls.get('#gift-voucher-preview-recipient').hidden, true)
   assert.equal(controls.get('#gift-voucher-preview-message').hidden, true)
-  assert.equal(controls.get('#gift-voucher-preview-placeholder').hidden, false)
 })
 
 test('returning from checkout does not itself claim that payment succeeded', async () => {

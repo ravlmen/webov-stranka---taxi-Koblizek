@@ -36,16 +36,20 @@ export const pages = {
       </form>
       <aside class="gift-voucher-preview" aria-label="Živý náhled dárkového poukazu">
         <div class="gift-voucher-preview-art" id="gift-voucher-preview-art" data-design="bonus">
-          <img id="gift-voucher-preview-image" src="/gift-voucher-bonus.png" alt="Grafika dárkového poukazu Taxi Koblížek" width="1770" height="885">
-          <strong id="gift-voucher-total-preview" class="gift-voucher-preview-value">1 100 Kč</strong>
-          <span class="gift-voucher-preview-code">Ukázka</span>
-          <span class="gift-voucher-preview-expiry">Doplní se po zaplacení</span>
-        </div>
-        <div class="gift-voucher-preview-personalization" aria-live="polite">
-          <h2>Osobní věnování</h2>
-          <p id="gift-voucher-preview-recipient" hidden><span>Pro</span><strong id="gift-voucher-preview-recipient-name"></strong></p>
-          <p id="gift-voucher-preview-message" hidden><span>Věnování</span><span id="gift-voucher-preview-message-text"></span></p>
-          <p id="gift-voucher-preview-placeholder">Jméno obdarovaného a věnování se zobrazí po vyplnění.</p>
+          <div class="gift-voucher-preview-image-wrap">
+            <img id="gift-voucher-preview-image" src="/gift-voucher-bonus.png" alt="Grafika dárkového poukazu Taxi Koblížek" width="1770" height="885">
+            <strong id="gift-voucher-total-preview" class="gift-voucher-preview-value">1 100</strong>
+            <span class="gift-voucher-preview-code">Ukázka</span>
+            <span class="gift-voucher-preview-expiry">Doplní se po zaplacení</span>
+            <div class="gift-voucher-preview-imprint" id="gift-voucher-preview-imprint" hidden>
+              <p id="gift-voucher-preview-imprint-recipient" hidden></p>
+              <p id="gift-voucher-preview-imprint-message" hidden></p>
+            </div>
+          </div>
+          <div class="gift-voucher-preview-personalization" id="gift-voucher-preview-personalization" aria-live="polite" hidden>
+            <p id="gift-voucher-preview-recipient" hidden><span>Pro</span><strong id="gift-voucher-preview-recipient-name"></strong></p>
+            <p id="gift-voucher-preview-message" hidden><span>Věnování</span><span id="gift-voucher-preview-message-text"></span></p>
+          </div>
         </div>
         <p class="gift-voucher-preview-note">Unikátní kód a platnost poukazu se doplní po zaplacení.</p>
       </aside>

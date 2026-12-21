@@ -34,6 +34,8 @@ test('gift voucher page contains a purchase form with payment and terms states',
     'id="gift-voucher-preview-art"',
     'id="gift-voucher-preview-image"',
     'id="gift-voucher-total-preview"',
+    'id="gift-voucher-preview-imprint-recipient"',
+    'id="gift-voucher-preview-imprint-message"',
     'id="gift-voucher-preview-recipient-name"',
     'id="gift-voucher-preview-message-text"',
     'id="gift-voucher-terms"',
@@ -46,6 +48,7 @@ test('gift voucher page contains a purchase form with payment and terms states',
   assert.ok(html.includes('src="/gift-voucher-bonus.png"'))
   assert.ok(html.includes('Doplní se po zaplacení'))
   assert.ok(html.indexOf('id="gift-voucher-form"') < html.indexOf('class="gift-voucher-preview"'))
+  assert.ok(html.indexOf('id="gift-voucher-preview-art"') < html.indexOf('id="gift-voucher-preview-personalization"'))
   assert.ok(html.includes('href="/darkove-poukazy/" aria-current="page">Dárkové poukazy'))
   assert.ok(renderPage(template, '/').includes('href="/darkove-poukazy/">Koupit dárkový poukaz'))
 })

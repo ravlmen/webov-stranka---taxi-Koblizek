@@ -1,8 +1,9 @@
 # Webovky – Taxi Koblížek
 
-Samostatný návrh prezentačního webu pro www.taxikoblizek.cz. Není součástí
-objednávkové aplikace na app.taxikoblizek.cz; na aplikaci vedou pouze odkazy.
-Současný veřejný web na Webnode se tímto projektem nemění.
+Samostatný statický web pro www.taxikoblizek.cz. Není součástí objednávkové
+aplikace na app.taxikoblizek.cz; na aplikaci vedou pouze odkazy. Veřejná doména
+aktuálně směřuje na Render službu `webov-stranka-taxi-koblizek`; její nastavení
+je spravováno mimo tento repozitář.
 
 ## Spuštění
 
@@ -25,9 +26,8 @@ npm run dev
 `npm run build` vytvoří produkční soubory v `dist`. `npm run preview` je zpřístupní
 pro místní kontrolu. Na Windows lze při omezení PowerShell skriptů použít `npm.cmd`.
 `npm test` sestaví všechny stránky a ověří jejich obsah, odkazy a výstupní soubory.
-Po prvním pushi do větve `main` workflow v `.github/workflows/deploy.yml` web automaticky
-sestaví a nasadí na GitHub Pages. Pro tento repozitář bude adresa
-`https://ravlmen.github.io/webov-stranka---taxi-Koblizek/`.
+Workflow `.github/workflows/deploy.yml` může nasadit samostatnou kopii na GitHub
+Pages jako náhled; produkční doménu obsluhuje Render.
 
 ## Stav návrhu
 
@@ -96,8 +96,8 @@ sestaví a nasadí na GitHub Pages. Pro tento repozitář bude adresa
 - Veřejný web nemá vlastní administraci ani přihlášení; finanční přehled a
   předvolby poukazů spravuje majitel v dispečinku. Web nepodporuje serverové
   nahrávání. Je statický obsah verzovaný v Gitu/GitHub Pages a nepotřebuje
-  vlastní databázi ani persistentní disk; zálohování se řeší verzováním zdrojů
-  a GitHub Actions workflow, ne samostatným databázovým jobem.
+  vlastní databázi ani persistentní disk; zdrojový obsah je verzován v Gitu,
+  produkční web se sestavuje staticky na Renderu.
 - Texty jsou návrhové a před zveřejněním je musí provozovatel schválit.
 - Telefonní čísla a oblasti vycházejí ze současného veřejného webu.
 - Domovské oblasti jsou pouze Třebechovice pod Orebem a Pohoří u Dobrušky.

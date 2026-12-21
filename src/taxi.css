@@ -412,34 +412,32 @@ footer > p, footer > span { color: var(--muted); font-size: 10px; }
 .gift-voucher-note, .gift-voucher-status, .gift-voucher-error { margin: 0; font-size: 12px; line-height: 1.7; }
 .gift-voucher-note { color: var(--muted); }
 .gift-voucher-error { color: #b3261e; font-weight: 700; }
-.gift-voucher-preview { position: sticky; top: 24px; display: grid; align-content: start; min-width: 0; gap: 14px; padding: 16px; border: 1px solid #e4dcc7; border-radius: 24px; background: #fffdf7; color: #17181b; box-shadow: 0 16px 40px #31251418; }
-.gift-voucher-preview-art { display: grid; width: 100%; overflow: hidden; border: 2px solid #d5a41e; border-radius: 15px; background: #090909; }
+.gift-voucher-preview { position: sticky; top: 24px; min-width: 0; padding: 16px; border: 1px solid #e4dcc7; border-radius: 24px; background: #fffdf7; color: #17181b; box-shadow: 0 16px 40px #31251418; }
+.gift-voucher-preview-art { width: 100%; overflow: hidden; border: 2px solid #d5a41e; border-radius: 15px; background: #090909; }
 .gift-voucher-preview-image-wrap { position: relative; isolation: isolate; width: 100%; aspect-ratio: 2 / 1; overflow: hidden; background: #090909; container-type: inline-size; }
 .gift-voucher-preview-image-wrap > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: fill; }
-.gift-voucher-preview-value, .gift-voucher-preview-code, .gift-voucher-preview-expiry { position: absolute; z-index: 1; display: flex; align-items: center; justify-content: center; margin: 0; overflow: hidden; color: #15120a; font-family: Roboto, Arial, sans-serif; font-weight: 700; line-height: 1; text-align: center; }
-.gift-voucher-preview-value { font-size: clamp(10px, 4cqw, 24px); white-space: nowrap; }
-.gift-voucher-preview-code, .gift-voucher-preview-expiry { font-size: clamp(5px, 1.25cqw, 7.5px); white-space: nowrap; }
-.gift-voucher-preview-art[data-design="standard"] .gift-voucher-preview-value { left: 40%; top: 41.3%; width: 46.4%; height: 14.1%; }
-.gift-voucher-preview-art[data-design="bonus"] .gift-voucher-preview-value { left: 35%; top: 37.6%; width: 35.3%; height: 14.1%; }
-.gift-voucher-preview-art[data-design="standard"] .gift-voucher-preview-code { left: 27%; top: 59.1%; width: 17.8%; height: 6.7%; }
-.gift-voucher-preview-art[data-design="bonus"] .gift-voucher-preview-code { left: 18.6%; top: 55.8%; width: 16.1%; height: 6.7%; }
-.gift-voucher-preview-art[data-design="standard"] .gift-voucher-preview-expiry { left: 66.7%; top: 59.1%; width: 16.8%; height: 6.7%; }
-.gift-voucher-preview-art[data-design="bonus"] .gift-voucher-preview-expiry { left: 53.3%; top: 55.8%; width: 16.5%; height: 6.7%; }
-.gift-voucher-preview-imprint { position: absolute; z-index: 1; display: grid; align-content: center; gap: 2px; overflow: hidden; color: #15120a; }
-.gift-voucher-preview-imprint[hidden], .gift-voucher-preview-imprint p[hidden] { display: none; }
-.gift-voucher-preview-imprint p { margin: 0; overflow: hidden; font-family: Roboto, Arial, sans-serif; font-size: clamp(6px, 1.15cqw, 10px); line-height: 1.1; text-overflow: ellipsis; white-space: nowrap; }
-.gift-voucher-preview-imprint p:first-child { font-weight: 700; }
-.gift-voucher-preview-imprint p:last-child { font-style: italic; }
-.gift-voucher-preview-art[data-design="standard"] .gift-voucher-preview-imprint { left: 41%; top: 42%; width: 17%; height: 12%; }
-.gift-voucher-preview-art[data-design="bonus"] .gift-voucher-preview-imprint { left: 36%; top: 39%; width: 13%; height: 12%; }
-.gift-voucher-preview-personalization { display: grid; gap: 4px; padding: 10px 18px; border-top: 1px solid #d5a41e; background: linear-gradient(110deg, #17130b, #292011); color: #fff; }
-.gift-voucher-preview-personalization[hidden], #gift-voucher-preview-recipient[hidden], #gift-voucher-preview-message[hidden] { display: none; }
-.gift-voucher-preview-personalization p { margin: 0; font-size: clamp(9px, 1.7cqw, 13px); line-height: 1.4; overflow-wrap: anywhere; }
-#gift-voucher-preview-recipient { display: flex; gap: .55em; }
-#gift-voucher-preview-recipient > span, #gift-voucher-preview-message > span:first-child { color: #f3c83c; font-weight: 700; }
-#gift-voucher-preview-message-text { white-space: pre-wrap; }
-#gift-voucher-preview-message { display: grid; gap: 2px; }
-.gift-voucher-preview-note { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.gift-voucher-preview-image-wrap > .gift-voucher-preview-no-bonus-badge { z-index: 1; left: 77.5%; top: 27.5%; width: 21%; height: 40%; }
+.gift-voucher-preview-image-wrap > [hidden], .gift-voucher-preview-image-wrap > .gift-voucher-preview-label-mask[hidden] { display: none; }
+.gift-voucher-preview-label-mask { position: absolute; z-index: 1; background: #fff9e9; }
+.gift-voucher-preview-recipient-label-mask { left: 5.4%; top: 46.5%; width: 7.7%; height: 5.7%; }
+.gift-voucher-preview-message-label-mask { top: 55.8%; height: 11.1%; }
+.gift-voucher-preview-art[data-design="standard"] .gift-voucher-preview-message-label-mask { left: 5%; width: 17%; }
+.gift-voucher-preview-art[data-design="bonus"] .gift-voucher-preview-message-label-mask { left: 5%; width: 13%; }
+.gift-voucher-preview-value, .gift-voucher-preview-recipient, .gift-voucher-preview-message, .gift-voucher-preview-code, .gift-voucher-preview-expiry { position: absolute; z-index: 2; display: flex; align-items: center; justify-content: center; margin: 0; overflow: hidden; background: #fff9e9; color: #15120a; font-family: Roboto, Arial, sans-serif; text-align: center; }
+.gift-voucher-preview-value { font-size: clamp(7px, 3cqw, 21px); font-weight: 700; line-height: 1; white-space: nowrap; }
+.gift-voucher-preview-art[data-design="standard"] .gift-voucher-preview-value { left: 43.5%; top: 33.3%; width: 33%; height: 9.8%; }
+.gift-voucher-preview-art[data-design="bonus"] .gift-voucher-preview-value { left: 43.7%; top: 33.2%; width: 31.7%; height: 9.8%; color: #b20f23; }
+.gift-voucher-preview-recipient { justify-content: flex-start; padding: 0 1.2cqw; font-size: clamp(7px, 2cqw, 15px); font-weight: 600; line-height: 1; white-space: nowrap; }
+.gift-voucher-preview-art[data-design="standard"] .gift-voucher-preview-recipient { left: 13.4%; top: 46.7%; width: 63.5%; height: 5.2%; }
+.gift-voucher-preview-art[data-design="bonus"] .gift-voucher-preview-recipient { left: 13.6%; top: 46.8%; width: 61.2%; height: 5.1%; }
+.gift-voucher-preview-message { top: 56%; height: 11.2%; padding: 0 1.5cqw; font-size: clamp(3.2px, 1.8cqw, 12px); font-style: italic; line-height: 1.05; white-space: pre-wrap; overflow-wrap: anywhere; }
+.gift-voucher-preview-art[data-design="standard"] .gift-voucher-preview-message { left: 22%; width: 55.5%; }
+.gift-voucher-preview-art[data-design="bonus"] .gift-voucher-preview-message { left: 18%; width: 59.5%; }
+.gift-voucher-preview-code, .gift-voucher-preview-expiry { font-size: clamp(4px, 1.35cqw, 8px); font-weight: 700; line-height: 1; white-space: nowrap; }
+.gift-voucher-preview-art[data-design="standard"] .gift-voucher-preview-code { left: 23.1%; top: 70%; width: 18%; height: 5.2%; }
+.gift-voucher-preview-art[data-design="bonus"] .gift-voucher-preview-code { left: 22.2%; top: 79.6%; width: 22.8%; height: 5.8%; }
+.gift-voucher-preview-art[data-design="standard"] .gift-voucher-preview-expiry { left: 65.2%; top: 70%; width: 19.8%; height: 5.2%; }
+.gift-voucher-preview-art[data-design="bonus"] .gift-voucher-preview-expiry { left: 68.2%; top: 79.6%; width: 25.2%; height: 5.8%; }
 @media (max-width: 780px) {
   .gift-voucher-layout { grid-template-columns: 1fr; gap: 18px; }
   .gift-voucher-form { padding: 23px 18px; }

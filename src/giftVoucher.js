@@ -68,17 +68,15 @@ export function initGiftVoucherPurchase(form, {
   const accepted = form.querySelector('#gift-voucher-accepted')
   const acceptedLabel = form.querySelector('#gift-voucher-accepted-label')
   const total = form.querySelector('#gift-voucher-total')
-  const previewTotal = form.querySelector('#gift-voucher-total-preview')
-  const previewArt = form.querySelector('#gift-voucher-preview-art')
-  const previewImage = form.querySelector('#gift-voucher-preview-image')
-  const previewPersonalization = form.querySelector('#gift-voucher-preview-personalization')
-  const previewImprint = form.querySelector('#gift-voucher-preview-imprint')
-  const previewImprintRecipient = form.querySelector('#gift-voucher-preview-imprint-recipient')
-  const previewImprintMessage = form.querySelector('#gift-voucher-preview-imprint-message')
-  const previewRecipient = form.querySelector('#gift-voucher-preview-recipient')
-  const previewRecipientName = form.querySelector('#gift-voucher-preview-recipient-name')
-  const previewMessage = form.querySelector('#gift-voucher-preview-message')
-  const previewMessageText = form.querySelector('#gift-voucher-preview-message-text')
+  const queryPreview = (selector) => documentRef?.querySelector?.(selector) ?? form.querySelector(selector)
+  const previewTotal = queryPreview('#gift-voucher-total-preview')
+  const previewArt = queryPreview('#gift-voucher-preview-art')
+  const previewImage = queryPreview('#gift-voucher-preview-image')
+  const previewNoBonusBadge = queryPreview('#gift-voucher-no-bonus-badge')
+  const previewRecipientLabelMask = queryPreview('#gift-voucher-preview-recipient-label-mask')
+  const previewMessageLabelMask = queryPreview('#gift-voucher-preview-message-label-mask')
+  const previewRecipientName = queryPreview('#gift-voucher-preview-recipient-name')
+  const previewMessageText = queryPreview('#gift-voucher-preview-message-text')
   const validity = form.querySelector('#gift-voucher-validity')
   const bonus = form.querySelector('#gift-voucher-bonus')
   const status = form.querySelector('#gift-voucher-status')
@@ -99,6 +97,20 @@ export function initGiftVoucherPurchase(form, {
 
   const isValidAmount = () => Number.isSafeInteger(Number(amount.value))
     && Number(amount.value) >= settings.minimumCzk && Number(amount.value) <= settings.maximumCzk
+  const fitText = (element, text, { maximum, minimum }) => {
+    if (!element || !text || typeof element.getBoundingClientRect !== 'function' || !element.style) return
+    const { width, height } = element.getBoundingClientRect()
+    if (!width || !height) return
+    for (let size = maximum; size > minimum; size -= 0.25) {
+      element.style.fontSize = `${size}px`
+      if (element.scrollHeight <= element.clientHeight && element.scrollWidth <= element.clientWidth) return
+    }
+    element.style.fontSize = `${minimum}px`
+  }
+  const assetUrl = (filename) => {
+    const baseUrl = import.meta.env?.BASE_URL ?? '/'
+    return `${baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`}${filename}`
+  }
   const renderTotal = () => {
     const paidCzk = Number(amount.value)
     const bonusCzk = Number.isSafeInteger(paidCzk) && paidCzk >= settings.bonusThresholdCzk
@@ -107,36 +119,32 @@ export function initGiftVoucherPurchase(form, {
     const design = bonusCzk > 0 ? 'bonus' : 'standard'
     bonus.textContent = `${formatter.format(bonusCzk)} Kč`
     total.textContent = `${formatter.format(Math.max(0, paidCzk) + bonusCzk)} Kč`
-    if (previewTotal) previewTotal.textContent = formatter.format(Math.max(0, paidCzk) + bonusCzk)
+    if (previewTotal) previewTotal.textContent = `${formatter.format(Math.max(0, paidCzk) + bonusCzk)} Kč`
     if (previewArt) previewArt.dataset.design = design
     if (previewImage) {
-      const baseUrl = import.meta.env?.BASE_URL ?? '/'
-      previewImage.src = `${baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`}gift-voucher-${design}.png`
+      previewImage.src = assetUrl(`gift-voucher-${design}-template.png`)
       previewImage.alt = `Grafika ${design === 'bonus' ? 'bonusového ' : ''}dárkového poukazu Taxi Koblížek`
     }
+    if (previewNoBonusBadge) {
+      previewNoBonusBadge.src = assetUrl('gift-voucher-no-bonus-badge.svg')
+      previewNoBonusBadge.hidden = design !== 'standard'
+    }
+    renderPersonalization()
     updateSubmit()
   }
   const renderPersonalization = () => {
     const name = recipientName.value.trim()
     const message = recipientMessage.value.trim()
-    const hasPersonalization = Boolean(name || message)
-    if (previewArt) previewArt.dataset.personalized = String(hasPersonalization)
-    if (previewPersonalization) previewPersonalization.hidden = !hasPersonalization
-    if (previewImprint) previewImprint.hidden = !hasPersonalization
-    if (previewImprintRecipient) {
-      previewImprintRecipient.textContent = name ? `Pro: ${name}` : ''
-      previewImprintRecipient.hidden = !name
-    }
-    if (previewImprintMessage) {
-      const characters = Array.from(message)
-      const excerpt = characters.slice(0, 32).join('').trimEnd()
-      previewImprintMessage.textContent = characters.length > 32 ? `${excerpt}…` : message
-      previewImprintMessage.hidden = !message
-    }
-    if (previewRecipient) previewRecipient.hidden = !name
+    if (previewRecipientLabelMask) previewRecipientLabelMask.hidden = Boolean(name)
+    if (previewMessageLabelMask) previewMessageLabelMask.hidden = Boolean(message)
     if (previewRecipientName) previewRecipientName.textContent = name
-    if (previewMessage) previewMessage.hidden = !message
     if (previewMessageText) previewMessageText.textContent = message
+    fitText(previewRecipientName, name, {
+      maximum: 18, minimum: 7,
+    })
+    fitText(previewMessageText, message, {
+      maximum: 12, minimum: 3.2,
+    })
   }
   const updateSubmit = () => {
     submit.disabled = busy || termsFailed || !purchaseEnabled || !isValidAmount() || Boolean(terms && !accepted.checked)
@@ -167,6 +175,8 @@ export function initGiftVoucherPurchase(form, {
   })
   recipientName.addEventListener('input', renderPersonalization)
   recipientMessage.addEventListener('input', renderPersonalization)
+  previewImage?.addEventListener('load', renderPersonalization)
+  documentRef?.defaultView?.addEventListener('resize', renderPersonalization)
   accepted.addEventListener('change', updateSubmit)
   void api.getTerms().then((result) => {
     terms = result.terms

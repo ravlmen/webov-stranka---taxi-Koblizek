@@ -37,21 +37,17 @@ export const pages = {
       <aside class="gift-voucher-preview" aria-label="Živý náhled dárkového poukazu">
         <div class="gift-voucher-preview-art" id="gift-voucher-preview-art" data-design="bonus">
           <div class="gift-voucher-preview-image-wrap">
-            <img id="gift-voucher-preview-image" src="/gift-voucher-bonus.png" alt="Grafika dárkového poukazu Taxi Koblížek" width="1770" height="885">
-            <strong id="gift-voucher-total-preview" class="gift-voucher-preview-value">1 100</strong>
-            <span class="gift-voucher-preview-code">Ukázka</span>
-            <span class="gift-voucher-preview-expiry">Doplní se po zaplacení</span>
-            <div class="gift-voucher-preview-imprint" id="gift-voucher-preview-imprint" hidden>
-              <p id="gift-voucher-preview-imprint-recipient" hidden></p>
-              <p id="gift-voucher-preview-imprint-message" hidden></p>
-            </div>
-          </div>
-          <div class="gift-voucher-preview-personalization" id="gift-voucher-preview-personalization" aria-live="polite" hidden>
-            <p id="gift-voucher-preview-recipient" hidden><span>Pro</span><strong id="gift-voucher-preview-recipient-name"></strong></p>
-            <p id="gift-voucher-preview-message" hidden><span>Věnování</span><span id="gift-voucher-preview-message-text"></span></p>
+            <img id="gift-voucher-preview-image" src="/gift-voucher-bonus-template.png" alt="Grafika dárkového poukazu Taxi Koblížek" width="1536" height="768">
+            <img id="gift-voucher-no-bonus-badge" class="gift-voucher-preview-no-bonus-badge" src="/gift-voucher-no-bonus-badge.svg" alt="" aria-hidden="true" hidden>
+            <span id="gift-voucher-preview-recipient-label-mask" class="gift-voucher-preview-label-mask gift-voucher-preview-recipient-label-mask" aria-hidden="true"></span>
+            <span id="gift-voucher-preview-message-label-mask" class="gift-voucher-preview-label-mask gift-voucher-preview-message-label-mask" aria-hidden="true"></span>
+            <strong id="gift-voucher-total-preview" class="gift-voucher-preview-value" aria-live="polite">1 100 Kč</strong>
+            <span id="gift-voucher-preview-recipient-name" class="gift-voucher-preview-recipient"></span>
+            <span id="gift-voucher-preview-message-text" class="gift-voucher-preview-message"></span>
+            <span id="gift-voucher-preview-code" class="gift-voucher-preview-code">XXXX-XXXX</span>
+            <span id="gift-voucher-preview-expiry" class="gift-voucher-preview-expiry">DD.MM.RRRR</span>
           </div>
         </div>
-        <p class="gift-voucher-preview-note">Unikátní kód a platnost poukazu se doplní po zaplacení.</p>
       </aside>
     </div>`,
   },

@@ -86,6 +86,8 @@ sestaví a nasadí na GitHub Pages. Pro tento repozitář bude adresa
   přihlašovací cookies. Aplikace má finanční platby standardně vypnuté a povolí
   je pouze v testovacím režimu s testovací GP webpay. Po zaplacení aplikace
   posílá poukaz a potvrzení pouze na e-mail kupujícího.
+  Živý náhled používá stejné grafiky jako PDF a při vyplňování aktualizuje
+  hodnotu, jméno obdarovaného i věnování; personalizace se přidává do PDF.
   Pro místní propojení webu s lokální aplikací lze v necommitovaném `.env.local`
   nastavit `VITE_TAXI_API_BASE=http://127.0.0.1:3000/api`; výchozí adresa zůstává
   veřejná aplikace. Toto nastavení samo o sobě finanční platby neaktivuje.

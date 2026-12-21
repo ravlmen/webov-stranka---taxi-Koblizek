@@ -31,6 +31,11 @@ test('gift voucher page contains a purchase form with payment and terms states',
     'id="gift-voucher-email"',
     'id="gift-voucher-recipient"',
     'id="gift-voucher-message"',
+    'id="gift-voucher-preview-art"',
+    'id="gift-voucher-preview-image"',
+    'id="gift-voucher-total-preview"',
+    'id="gift-voucher-preview-recipient-name"',
+    'id="gift-voucher-preview-message-text"',
     'id="gift-voucher-terms"',
     'id="gift-voucher-accepted"',
     'id="gift-voucher-status"',
@@ -38,6 +43,9 @@ test('gift voucher page contains a purchase form with payment and terms states',
     'Pokračovat k platbě',
     'PDF poukazu i potvrzení o platbě pošleme pouze na e-mail kupujícího.',
   ]) assert.ok(html.includes(text), text)
+  assert.ok(html.includes('src="/gift-voucher-bonus.png"'))
+  assert.ok(html.includes('Doplní se po zaplacení'))
+  assert.ok(html.indexOf('id="gift-voucher-form"') < html.indexOf('class="gift-voucher-preview"'))
   assert.ok(html.includes('href="/darkove-poukazy/" aria-current="page">Dárkové poukazy'))
   assert.ok(renderPage(template, '/').includes('href="/darkove-poukazy/">Koupit dárkový poukaz'))
 })
@@ -239,6 +247,9 @@ test('built subpages exist as independent HTML with valid local assets', () => {
     }
     assert.ok(html.includes(`src="${basePrefix}/logo-taxi-koblizek-nove.png"`), path)
     assert.ok(existsSync(new URL('../dist/logo-taxi-koblizek-nove.png', import.meta.url)))
+    for (const voucherArt of ['gift-voucher-standard.png', 'gift-voucher-bonus.png']) {
+      assert.ok(existsSync(new URL(`../dist/${voucherArt}`, import.meta.url)), voucherArt)
+    }
     if (pages[path]) assert.ok(html.includes(`<h1>${pages[path].title}</h1>`), path)
   }
 })

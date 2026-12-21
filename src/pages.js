@@ -34,11 +34,20 @@ export const pages = {
         <button class="button button-dark" type="submit" disabled>Pokračovat k platbě</button>
         <p class="gift-voucher-note"><span id="gift-voucher-validity">Poukaz je platný jeden rok od vystavení.</span> PDF poukazu i potvrzení o platbě pošleme pouze na e-mail kupujícího.</p>
       </form>
-      <aside class="gift-voucher-preview">
-        <p class="eyebrow">TAXI KOBLÍŽEK</p>
-        <h2>DÁRKOVÝ POUKAZ</h2>
-        <strong id="gift-voucher-total-preview">1 100 Kč</strong>
-        <p>Na cesty po našem kraji i dál.</p>
+      <aside class="gift-voucher-preview" aria-label="Živý náhled dárkového poukazu">
+        <div class="gift-voucher-preview-art" id="gift-voucher-preview-art" data-design="bonus">
+          <img id="gift-voucher-preview-image" src="/gift-voucher-bonus.png" alt="Grafika dárkového poukazu Taxi Koblížek" width="1770" height="885">
+          <strong id="gift-voucher-total-preview" class="gift-voucher-preview-value">1 100 Kč</strong>
+          <span class="gift-voucher-preview-code">Ukázka</span>
+          <span class="gift-voucher-preview-expiry">Doplní se po zaplacení</span>
+        </div>
+        <div class="gift-voucher-preview-personalization" aria-live="polite">
+          <h2>Osobní věnování</h2>
+          <p id="gift-voucher-preview-recipient" hidden><span>Pro</span><strong id="gift-voucher-preview-recipient-name"></strong></p>
+          <p id="gift-voucher-preview-message" hidden><span>Věnování</span><span id="gift-voucher-preview-message-text"></span></p>
+          <p id="gift-voucher-preview-placeholder">Jméno obdarovaného a věnování se zobrazí po vyplnění.</p>
+        </div>
+        <p class="gift-voucher-preview-note">Unikátní kód a platnost poukazu se doplní po zaplacení.</p>
       </aside>
     </div>`,
   },

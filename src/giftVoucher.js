@@ -69,6 +69,13 @@ export function initGiftVoucherPurchase(form, {
   const acceptedLabel = form.querySelector('#gift-voucher-accepted-label')
   const total = form.querySelector('#gift-voucher-total')
   const previewTotal = form.querySelector('#gift-voucher-total-preview')
+  const previewArt = form.querySelector('#gift-voucher-preview-art')
+  const previewImage = form.querySelector('#gift-voucher-preview-image')
+  const previewRecipient = form.querySelector('#gift-voucher-preview-recipient')
+  const previewRecipientName = form.querySelector('#gift-voucher-preview-recipient-name')
+  const previewMessage = form.querySelector('#gift-voucher-preview-message')
+  const previewMessageText = form.querySelector('#gift-voucher-preview-message-text')
+  const previewPlaceholder = form.querySelector('#gift-voucher-preview-placeholder')
   const validity = form.querySelector('#gift-voucher-validity')
   const bonus = form.querySelector('#gift-voucher-bonus')
   const status = form.querySelector('#gift-voucher-status')
@@ -94,10 +101,26 @@ export function initGiftVoucherPurchase(form, {
     const bonusCzk = Number.isSafeInteger(paidCzk) && paidCzk >= settings.bonusThresholdCzk
       ? Math.floor(paidCzk * settings.bonusPercent / 100) : 0
     const formatter = new Intl.NumberFormat('cs-CZ')
+    const design = bonusCzk > 0 ? 'bonus' : 'standard'
     bonus.textContent = `${formatter.format(bonusCzk)} Kč`
     total.textContent = `${formatter.format(Math.max(0, paidCzk) + bonusCzk)} Kč`
     if (previewTotal) previewTotal.textContent = total.textContent
+    if (previewArt) previewArt.dataset.design = design
+    if (previewImage) {
+      const baseUrl = import.meta.env?.BASE_URL ?? '/'
+      previewImage.src = `${baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`}gift-voucher-${design}.png`
+      previewImage.alt = `Grafika ${design === 'bonus' ? 'bonusového ' : ''}dárkového poukazu Taxi Koblížek`
+    }
     updateSubmit()
+  }
+  const renderPersonalization = () => {
+    const name = recipientName.value.trim()
+    const message = recipientMessage.value.trim()
+    if (previewRecipient) previewRecipient.hidden = !name
+    if (previewRecipientName) previewRecipientName.textContent = name
+    if (previewMessage) previewMessage.hidden = !message
+    if (previewMessageText) previewMessageText.textContent = message
+    if (previewPlaceholder) previewPlaceholder.hidden = Boolean(name || message)
   }
   const updateSubmit = () => {
     submit.disabled = busy || termsFailed || !purchaseEnabled || !isValidAmount() || Boolean(terms && !accepted.checked)
@@ -126,6 +149,8 @@ export function initGiftVoucherPurchase(form, {
     for (const button of presets.querySelectorAll('button')) button.setAttribute('aria-pressed', 'false')
     renderTotal()
   })
+  recipientName.addEventListener('input', renderPersonalization)
+  recipientMessage.addEventListener('input', renderPersonalization)
   accepted.addEventListener('change', updateSubmit)
   void api.getTerms().then((result) => {
     terms = result.terms
@@ -210,5 +235,6 @@ export function initGiftVoucherPurchase(form, {
       updateSubmit()
     }
   })
+  renderPersonalization()
   renderTotal()
 }

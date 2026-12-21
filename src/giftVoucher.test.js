@@ -228,6 +228,71 @@ test('gift voucher form renders server presets and allows custom amounts from 1 
   assert.equal(controls.get('[type="submit"]').disabled, false)
 })
 
+test('gift voucher preview updates amount, design, recipient and dedication live', async () => {
+  const controls = new Map()
+  const makeControl = (value = '') => ({
+    value,
+    textContent: '',
+    hidden: false,
+    dataset: {},
+    addEventListener(event, handler) { this[`on${event}`] = handler },
+  })
+  const selectors = [
+    '#gift-voucher-amount', '#gift-voucher-presets', '#gift-voucher-email',
+    '#gift-voucher-recipient', '#gift-voucher-message', '#gift-voucher-terms',
+    '#gift-voucher-terms-title', '#gift-voucher-terms-content', '#gift-voucher-accepted',
+    '#gift-voucher-accepted-label', '#gift-voucher-total', '#gift-voucher-total-preview',
+    '#gift-voucher-preview-art', '#gift-voucher-preview-image',
+    '#gift-voucher-preview-recipient', '#gift-voucher-preview-recipient-name',
+    '#gift-voucher-preview-message', '#gift-voucher-preview-message-text',
+    '#gift-voucher-preview-placeholder', '#gift-voucher-validity', '#gift-voucher-bonus',
+    '#gift-voucher-status', '#gift-voucher-error', '[type="submit"]',
+  ]
+  for (const selector of selectors) controls.set(selector,
+    makeControl(selector === '#gift-voucher-amount' ? '1000' : ''))
+  controls.get('#gift-voucher-presets').querySelectorAll = () => []
+  const form = {
+    querySelector: (selector) => controls.get(selector),
+    addEventListener() {},
+  }
+  initGiftVoucherPurchase(form, { api: {
+    getTerms: async () => ({ terms: null, purchaseEnabled: true }),
+  } })
+  await new Promise((resolve) => setTimeout(resolve, 0))
+
+  assert.equal(controls.get('#gift-voucher-total-preview').textContent, `${new Intl.NumberFormat('cs-CZ').format(1100)} Kč`)
+  assert.equal(controls.get('#gift-voucher-preview-art').dataset.design, 'bonus')
+  assert.equal(controls.get('#gift-voucher-preview-recipient').hidden, true)
+  assert.equal(controls.get('#gift-voucher-preview-message').hidden, true)
+  assert.equal(controls.get('#gift-voucher-preview-placeholder').hidden, false)
+
+  const recipient = controls.get('#gift-voucher-recipient')
+  recipient.value = '  Jana Nováková  '
+  recipient.oninput()
+  assert.equal(controls.get('#gift-voucher-preview-recipient-name').textContent, 'Jana Nováková')
+  assert.equal(controls.get('#gift-voucher-preview-recipient').hidden, false)
+
+  const dedication = controls.get('#gift-voucher-message')
+  dedication.value = 'Přejeme krásný výlet a bezpečnou cestu.'
+  dedication.oninput()
+  assert.equal(controls.get('#gift-voucher-preview-message-text').textContent, dedication.value)
+  assert.equal(controls.get('#gift-voucher-preview-message').hidden, false)
+
+  const amount = controls.get('#gift-voucher-amount')
+  amount.value = '500'
+  amount.oninput()
+  assert.equal(controls.get('#gift-voucher-total-preview').textContent, '500 Kč')
+  assert.equal(controls.get('#gift-voucher-preview-art').dataset.design, 'standard')
+
+  recipient.value = ''
+  dedication.value = ''
+  recipient.oninput()
+  dedication.oninput()
+  assert.equal(controls.get('#gift-voucher-preview-recipient').hidden, true)
+  assert.equal(controls.get('#gift-voucher-preview-message').hidden, true)
+  assert.equal(controls.get('#gift-voucher-preview-placeholder').hidden, false)
+})
+
 test('returning from checkout does not itself claim that payment succeeded', async () => {
   const controls = new Map()
   for (const selector of [

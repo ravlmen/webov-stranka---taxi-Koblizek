@@ -278,7 +278,8 @@ test('gift voucher preview updates amount, design, recipient and dedication live
   assert.equal(controls.get('#gift-voucher-preview-imprint-recipient').textContent, 'Pro: Jana Nováková')
 
   const dedication = controls.get('#gift-voucher-message')
-  dedication.value = 'Přejeme krásný výlet a bezpečnou cestu. '.repeat(12)
+  dedication.value = 'Přeji Vám krásnou cestu. '.repeat(20)
+  assert.equal(dedication.value.length, 500)
   dedication.oninput()
   assert.equal(controls.get('#gift-voucher-preview-message-text').textContent, dedication.value.trim())
   assert.equal(controls.get('#gift-voucher-preview-message').hidden, false)

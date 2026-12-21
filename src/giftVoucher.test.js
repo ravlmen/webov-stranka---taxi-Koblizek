@@ -113,6 +113,29 @@ test(`gift voucher form remains disabled when purchaseEnabled is ${purchaseEnabl
 })
 }
 
+for (const [result, selector, message] of [
+  ['success', '#gift-voucher-status', /Pokud byla platba potvrzena/],
+  ['failed', '#gift-voucher-error', /Platbu se nepodařilo potvrdit/],
+]) {
+  test(`gift voucher form reports a ${result} gateway return without claiming delivery`, async () => {
+    const controls = new Map()
+    for (const name of [
+      '#gift-voucher-amount', '#gift-voucher-email', '#gift-voucher-recipient', '#gift-voucher-message',
+      '#gift-voucher-terms', '#gift-voucher-terms-title', '#gift-voucher-terms-content',
+      '#gift-voucher-accepted', '#gift-voucher-accepted-label', '#gift-voucher-total',
+      '#gift-voucher-total-preview', '#gift-voucher-validity', '#gift-voucher-bonus',
+      '#gift-voucher-status', '#gift-voucher-error', '[type="submit"]',
+    ]) controls.set(name, { value: name === '#gift-voucher-amount' ? '1000' : '', addEventListener() {} })
+    const form = { querySelector: (name) => controls.get(name), addEventListener() {} }
+    initGiftVoucherPurchase(form, {
+      locationRef: { search: `?financialPayment=${result}` },
+      api: { getTerms: async () => ({ terms: null, purchaseEnabled: true }) },
+    })
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    assert.match(controls.get(selector).textContent, message)
+  })
+}
+
 test('gift voucher form requires agreement to the published terms', async () => {
   const controls = new Map()
   for (const selector of [

@@ -158,7 +158,12 @@ export function initGiftVoucherPurchase(form, {
       termsPanel.hidden = false
       acceptedLabel.hidden = false
     }
-    if (new URLSearchParams(locationRef?.search ?? '').get('financialPayment') === 'returned') {
+    const paymentResult = new URLSearchParams(locationRef?.search ?? '').get('financialPayment')
+    if (paymentResult === 'success') {
+      status.textContent = 'Pokud byla platba potvrzena, poukaz a doklad zašleme na e-mail kupujícího.'
+    } else if (paymentResult === 'failed') {
+      error.textContent = 'Platbu se nepodařilo potvrdit. Pokud byla částka stržena, kontaktujte provozovatele.'
+    } else if (paymentResult === 'returned') {
       status.textContent = 'Pokud byla platba úspěšně potvrzena, zašleme poukaz a doklad na zadaný e-mail.'
     } else if (!purchaseEnabled) status.textContent = 'Online nákup poukazů není aktuálně aktivní.'
   }).catch((loadError) => {

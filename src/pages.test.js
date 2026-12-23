@@ -66,6 +66,15 @@ test('GitHub Pages base prefixes local links without changing external links', (
   }
 })
 
+test('terms PDF is available from the footer of every page', () => {
+  const document = readFileSync(new URL('../public/vseobecne-obchodni-podminky-2026-final.pdf', import.meta.url))
+  assert.equal(document.subarray(0, 5).toString(), '%PDF-')
+  for (const path of ['/', ...Object.keys(pages)]) {
+    const html = renderPage(template, path, base)
+    assert.ok(html.includes(`href="${basePrefix}/vseobecne-obchodni-podminky-2026-final.pdf">Nové obchodní podmínky (účinnost od zveřejnění v aplikaci)`), path)
+  }
+})
+
 test('public pages use descriptive card labels without draft notices or serial numbers', () => {
   for (const path of ['/', ...Object.keys(pages)]) {
     const html = renderPage(template, path)
